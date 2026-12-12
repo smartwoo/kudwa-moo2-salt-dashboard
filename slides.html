@@ -13,10 +13,11 @@
       --border-strong: #c4c4c4;
       --ink: #141414;
       --sub: #3a3a3a;
-      --muted: #727272;
-      --red: #dc2626;
-      --red-dark: #991b1b;
-      --green: #25a84b;
+      --muted: #76716b;
+      --red: #8b1e24;
+      --red-dark: #6e151a;
+      --slate: #2f4858;
+      --sage: #2e6b5e;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -50,15 +51,11 @@
       align-items: center;
       gap: 12px;
     }
-    .swatch-trio {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .swatch-trio span {
-      display: block;
-      width: 12px;
-      height: 10px;
+    .muji-spine {
+      width: 4px;
+      height: 34px;
+      background: var(--red);
+      border-radius: 2px;
     }
     h1 {
       margin: 0;
@@ -185,13 +182,9 @@
   <header class="header">
     <div class="header-inner">
       <div class="title-wrap">
-        <div class="swatch-trio">
-          <span style="background:var(--green);"></span>
-          <span style="background:var(--red);"></span>
-          <span style="background:#dcdcdc;"></span>
-        </div>
+        <div class="muji-spine"></div>
         <div>
-          <h1>สไลด์นำเสนอ 27 หน้า · บ้านกุดหว้า หมู่ที่ 2 (One Slide One Key Message)</h1>
+          <h1>สไลด์นำเสนอ 27 หน้า · บ้านกุดหว้า หมู่ที่ 2 (Minimal Clean #FFFFFF · One Slide One Key Message)</h1>
           <div class="sub-lbl">RACM 303 × ทีมไม้เลื้อย · กดลูกศร ← / → เพื่อเลื่อนสไลด์ · กด F เพื่อนำเสนอเต็มจอ · กด G เพื่อดูภาพรวมทั้งหมด</div>
         </div>
       </div>
@@ -225,7 +218,7 @@
 
     <div class="stage-wrap" id="stage-box">
       <div class="stage-meta">
-        <strong id="title-lbl" style="font-size:14.5px;">01 · ปกและสรุปภาพรวมระบบความเค็มในชุมชนบ้านกุดหว้า หมู่ที่ 2</strong>
+        <strong id="title-lbl" style="font-size:14.5px;">01 · ปกและสรุปภาพรวมผลสำรวจความเค็มในชุมชนบ้านกุดหว้า หมู่ที่ 2</strong>
         <a id="raw-png-link" href="./slides/slide-01.png" target="_blank" rel="noopener" style="font-size:12px;color:var(--red);font-weight:600;text-decoration:none;">เปิดภาพต้นฉบับ 4K PNG ↗</a>
       </div>
       <img id="main-slide-img" class="stage-img" src="./slides/slide-01.png" alt="Slide Presentation" />
@@ -236,7 +229,7 @@
 
   <script>
     const SLIDES = [
-      { n: 1, sec: "INTRO", t: "01 · ปกและสรุปภาพรวมระบบความเค็มในชุมชนบ้านกุดหว้า หมู่ที่ 2 (N = 92 · 50 เมนูสะอาด)" },
+      { n: 1, sec: "INTRO", t: "01 · ปกและสรุปภาพรวมผลสำรวจความเค็มในชุมชนบ้านกุดหว้า หมู่ที่ 2 (N = 92 · 50 เมนูสะอาด)" },
       { n: 2, sec: "INTRO", t: "02 · ที่มา 1/2 ภาระโซเดียมระดับชาติและสัญญาณบวกจากผู้ป่วยโรคไต (NHES VII)" },
       { n: 3, sec: "INTRO", t: "03 · ที่มา 2/2 ช่องว่างร้านรายย่อย การผสาน 3 สำรวจ และเครื่องมือรหัส 12010021" },
       { n: 4, sec: "INTRO", t: "04 · คำถามวิจัย 3 แกนเชื่อมโยง (ค่าตั้งต้น → ตัวการขับเคลื่อน → บริบทภูไท)" },
@@ -249,7 +242,7 @@
       { n: 11, sec: "DESC", t: "11 · ผลพรรณนา 2A สัดส่วนแหล่งอาหารมื้อหลัก (ทำเอง 84.4%) และหมวดเมนูประจำวัน" },
       { n: 12, sec: "DESC", t: "12 · ผลพรรณนา 2B เหตุผลที่ทำกินเอง (25% เลี่ยงชูรสร้าน) เทียบจุดบอดหม้อแกงเค็ม 82.1%" },
       { n: 13, sec: "DESC", t: "13 · ผลพรรณนา 3A โครงข่ายจุดซื้ออาหารกระจุกตัวใน 2 ศูนย์รวมหลัก (ตลาด & ร้านประจำ)" },
-      { n: 14, sec: "DESC", t: "14 · ผลพรรณนา 3B วงล้อความชินลิ้นข้ามรุ่น ของดองภูไท และงานบุญรวมคน (อสม. C3, D09)" },
+      { n: 14, sec: "DESC", t: "14 · ผลพรรณนา 3B บริบทความชินลิ้นข้ามรุ่น ของดองภูไท และงานบุญรวมคน (อสม. C3, D09)" },
       { n: 15, sec: "DESC", t: "15 · ผลพรรณนา 4 โครงสร้างความถี่เครื่องปรุงรส 8 ชนิดในครัวบ้าน (n = 76 บ้านทำเอง)" },
       { n: 16, sec: "DESC", t: "16 · ผลพรรณนา 5A ค่าความเค็มตั้งต้น CHEM METER (มัธยฐาน 1.34% · เค็มมาก 76.0%)" },
       { n: 17, sec: "DESC", t: "17 · ผลพรรณนา 5B ความเค็มจำแนกตามหมวดอาหาร 6 กลุ่ม และแหล่งที่มาของเมนู" },
