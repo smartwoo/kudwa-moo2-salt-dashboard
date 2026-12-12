@@ -474,6 +474,33 @@
       background: #ffffff;
     }
 
+    .summary-bar {
+      margin-top: 22px;
+      background: var(--tint-red);
+      border: 1px solid rgba(127, 0, 25, 0.42);
+      border-left: 4px solid var(--muji);
+      border-radius: 6px;
+      padding: 14px 18px;
+    }
+    .summary-bar-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muji);
+      margin-bottom: 4px;
+    }
+    .summary-bar-text {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.62;
+      color: var(--sub);
+    }
+    .summary-bar-text strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
     footer.site-footer {
       border-top: 1px solid var(--border);
       padding: 20px 24px 36px;
@@ -503,7 +530,7 @@
           <button id="btn-prev" class="btn-muji" type="button" title="หน้าก่อนหน้า (ลูกศรซ้าย)">← ก่อนหน้า</button>
           <span id="step-indicator" style="font-size:12px;font-weight:700;color:var(--sub);padding:0 6px;">01 / 07</span>
           <button id="btn-next" class="btn-muji" type="button" title="หน้าถัดไป (ลูกศรขวา)">ถัดไป →</button>
-          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (15 หน้า) ↗</a>
+          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (21 หน้า) ↗</a>
         </div>
       </div>
       <nav class="tabs-bar" aria-label="หมวดเนื้อหาแดชบอร์ด">
@@ -513,7 +540,7 @@
         <button class="tab-btn" data-tab="3" type="button">04 สำรวจความเค็ม 50 เมนูจริง</button>
         <button class="tab-btn" data-tab="4" type="button">05 สถิติอนุมาน &amp; จำลองลดเค็ม</button>
         <button class="tab-btn" data-tab="5" type="button">06 สรุป อภิปราย ข้อเสนอแนะ &amp; ข้อจำกัด</button>
-        <button class="tab-btn" data-tab="6" type="button">07 สไลด์นำเสนอ 15 หน้า (4K HD)</button>
+        <button class="tab-btn" data-tab="6" type="button">07 สไลด์นำเสนอ 21 หน้า (4K HD)</button>
       </nav>
     </div>
   </header>
@@ -531,7 +558,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-muji" href="https://docs.google.com/spreadsheets/d/1Pz0AKE1WXL2X4oTM9EHo0F9y3yCX-5WddXVUGf4XGBA/edit?usp=sharing" target="_blank" rel="noopener">ชุดข้อมูลภาคสนามจริง (N = 92) ↗</a>
-          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX (5K)</a>
+          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX (21 หน้า · 5K)</a>
         </div>
       </div>
 
@@ -558,7 +585,7 @@
           <div class="card-spine sage"></div>
           <div class="kpi-tag">04 / UPSTREAM GAP</div>
           <div class="kpi-val sage">ความดัน 47.8%</div>
-          <p class="kpi-desc">คิดเป็น 67.2% ของกลุ่มที่มีโรคประจำตัว ยังไม่ลดเครื่องปรุง (p = 0.941) ต่างจากโรคไตที่ลดลง 55% (p = 0.0075**)</p>
+          <p class="kpi-desc">คิดเป็น 67.2% ของกลุ่มที่มีโรคประจำตัว ยังใช้เครื่องปรุงใกล้เคียงผู้ไม่มีโรค (p = 0.941) ต่างจากโรคไตที่ลดลง 55% (p = 0.0075**)</p>
         </div>
       </div>
 
@@ -567,9 +594,9 @@
           <div class="eyebrow">IMPORTANCE OF PROBLEM</div>
           <div class="card-title">1. ความสำคัญของปัญหาและสัญญาณบวก</div>
           <ul class="clean-list">
-            <li><strong>คนไทยกินเค็มเกินเกณฑ์ 88.2%</strong> ค่าเฉลี่ยปัสสาวะ 24 ชม. ล่าสุดอยู่ที่ 3,650.2 มก./วัน ไม่ลดลงจาก 3,636 มก./วัน เกินเกณฑ์ <a href="https://www.who.int/publications/i/item/9789241504836" target="_blank" rel="noopener">WHO (2012)</a> (<a href="https://doi.org/10.1111/jch.14147" target="_blank" rel="noopener">Chailimpamontree et al., 2021</a>; <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al., 2026</a>)</li>
+            <li><strong>ยังได้รับโซเดียมเกินเกณฑ์เกือบสองเท่าอย่างต่อเนื่อง</strong> ค่าเฉลี่ยปัสสาวะ 24 ชม. ล่าสุดอยู่ที่ 3,650.2 มก./วัน (88.2% เกินเกณฑ์ <a href="https://www.who.int/publications/i/item/9789241504836" target="_blank" rel="noopener">WHO, 2012</a>; ใกล้เคียงกับการสำรวจครั้งก่อนที่ 3,636 มก./วัน; <a href="https://doi.org/10.1111/jch.14147" target="_blank" rel="noopener">Chailimpamontree et al., 2021</a>; <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al., 2026</a>)</li>
             <li><strong>จุดบอดของความชินลิ้น 70%</strong> ผู้บริโภค 7 ใน 10 คิดว่าเลี่ยงเค็มแล้ว แต่อาหารพื้นบ้านจริงยังเค็มเกินเกณฑ์ 40–89% (<a href="https://doi.org/10.1017/S002966512510133X" target="_blank" rel="noopener">Petchoo et al., 2025</a>)</li>
-            <li><strong>บทเรียนขยายผลก่อนไตเสื่อม</strong> ผู้ป่วยโรคไตระยะ 3–5 ลดเค็มได้จริง (AOR 0.39) ต่างจากกลุ่มเสี่ยงความดันสูงที่ยังกินเค็มสูง (AOR 1.64)</li>
+            <li><strong>บทเรียนขยายผลก่อนไตเสื่อม</strong> ผู้ป่วยโรคไตระยะ 3–5 (AOR 0.39) และโรคหลอดเลือดสมอง (AOR 0.14) ลดเค็มได้จริง ต่างจากกลุ่มเสี่ยงความดันสูงที่ยังกินเค็มสูงกว่าทั่วไป (AOR 1.64)</li>
           </ul>
         </div>
         <div class="card">
@@ -621,6 +648,11 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>แม้คนไทยส่วนใหญ่จะยังได้รับโซเดียมเกินเกณฑ์มาตรฐานแนะนำเกือบสองเท่าอย่างต่อเนื่อง แต่หน่วยงานสาธารณสุขและบุคลากรทางการแพทย์สามารถนำบทเรียนความสำเร็จจากผู้ป่วยโรคไตและโรคหลอดเลือดสมองมาเร่งปรับพฤติกรรมกลุ่มเสี่ยงความดันโลหิตสูงตั้งแต่เนิ่น ๆ</strong> ควบคู่กับการเชื่อมโยงข้อมูลระดับหมู่บ้านเพื่อเพิ่มทางเลือกอาหารลดเค็มนอกบ้านและสนับสนุนให้ร้านรายย่อยเข้าถึงเครื่องปรุงลดโซเดียมได้ง่ายและคุ้มค่า เพื่อให้การกินเค็มน้อยลงทำได้จริงในชีวิตประจำวันของทุกคน</p>
       </div>
     </section>
 
@@ -727,6 +759,11 @@
             <p class="kpi-desc">ครบตัวแปรความถี่เครื่องปรุง 8 ชนิด อายุ และโรคเรื้อรัง (ตรวจไม่พบอคติการมีอาหารคงเหลือช่วงสาย ทำเอง 44.7% vs ซื้อ 42.9%, p = 1.000)</p>
           </div>
         </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>การผสาน 3 การสำรวจเข้าด้วยกันควบคู่กับการแยกชั้นวิเคราะห์ตามแหล่งที่มาของเมนูอาหารและการคัดกรองรหัสผิดประเภทตามมาตรฐาน STROBE</strong> ช่วยให้ข้อมูลภาคสนามทั้ง 50 เมนูมีความเที่ยงตรงสูงและชี้ตัวเครื่องปรุงในครัวบ้านที่ขับเคลื่อนความเค็มได้อย่างแม่นยำโดยไม่ถูกรสมือร้านค้ามาบดบัง</p>
       </div>
     </section>
 
@@ -854,6 +891,11 @@
         </div>
         <div id="seasonings-chart"></div>
       </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>ครัวเรือนบ้านกุดหว้า หมู่ที่ 2 กว่า 7 ใน 10 มีโรคประจำตัวเรื้อรังโดยสองในสามของกลุ่มนี้เป็นโรคความดันโลหิตสูงที่ยังยืนพื้นเกลือ น้ำปลา และปลาร้าทุกวันแล้วตักผงปรุงรสเติมซ้ำตามความชินลิ้น</strong> การลดเค็มในชุมชนจึงต้องใช้เครื่องวัดสะท้อนจุดบอดหน้าหม้อแกงควบคู่กับการทำงานร่วมกับตลาดเช้า-เย็นและร้านประจำใกล้บ้าน</p>
+      </div>
     </section>
 
     <!-- =================================================================== -->
@@ -952,6 +994,11 @@
             <tbody id="dish-tbody"></tbody>
           </table>
         </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>อาหารปรุงสุกในหมู่บ้านกว่าสามในสี่เค็มเกินเกณฑ์มาตรฐานโดยมีค่ามัธยฐานสูงถึง 1.34% NaCl ในเกือบทุกหมวดอาหารพื้นบ้าน</strong> ตัวเลขชุดนี้จึงพร้อมใช้เป็นตัวชี้วัดตั้งต้น (Baseline KPI) ของแผนสุขภาพตำบลกุดหว้าเพื่อติดตามผลการปรับสูตรอาหารซ้ำในรอบ 6–12 เดือนข้างหน้า</p>
       </div>
     </section>
 
@@ -1106,6 +1153,11 @@
           <p style="font-size:12.8px;color:var(--sub);margin:10px 0 0;">วัย &lt; 60 ปี พึ่งพาอาหารซื้อสูงกว่าผู้สูงอายุ 4 เท่า (25.6% vs 7.8%, <strong>OR = 4.05, Fisher p = 0.0373*</strong>) และใช้สารชูรสยุคใหม่สูงกว่าอย่างมีนัยสำคัญ (<strong>Spearman rho = -0.442, p = 0.0001***</strong>) บนฐานเกลือ-ปลาร้าที่สูงคงที่ทุกวัย (p = 0.80)</p>
         </div>
       </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>การตักผงปรุงรสเติมซ้ำบนฐานเกลือและปลาร้าเดิมเพิ่มความเค็มหม้อแกงถึง +0.51% NaCl ขณะที่ผู้ป่วยความดันโลหิตสูงยังใช้เครื่องปรุงใกล้เคียงกับผู้ไม่มีโรคต่างจากผู้ป่วยโรคไตที่ลดลงได้ถึงครึ่งหนึ่ง</strong> การสื่อสารกฎงดเติมผงปรุงรสซ้ำควบคู่กับการขยับการโค้ชเข้าสู่คลินิกความดันโลหิตสูงและร้านค้าที่วัยทำงานพึ่งพาจึงเป็นทางออกที่ตรงจุดที่สุด</p>
+      </div>
     </section>
 
     <!-- =================================================================== -->
@@ -1127,7 +1179,7 @@
           <div class="card-title">เชื่อมผลสถิติเข้ากับความชินลิ้นและเงื่อนไขชีวิตจริง</div>
           <ul class="clean-list">
             <li><strong>ทำกินเองเพื่อเลี่ยงชูรสร้านแต่หม้อบ้านเค็ม 82.1%</strong> แม้บ้านทำเอง 25.0% ตั้งใจเลี่ยงผงชูรสร้านค้า แต่ความชินลิ้นรสนัวทำให้เติมผงปรุงรสซ้ำบนฐานเกลือ-น้ำปลา-ปลาร้า ดันความเค็มพุ่งจาก 1.07% เป็น 1.58% (+0.51% NaCl, p = 0.0096) สอดคล้องกับ <a href="https://doi.org/10.1017/S002966512510133X" target="_blank" rel="noopener">Petchoo et al. (2025)</a></li>
-            <li><strong>คนอีสานปรับลิ้นได้จริงแต่ระบบเริ่มช้าเกินไป</strong> ผู้ป่วยโรคไต (7.8% ของกลุ่มมีโรค) ลดเครื่องปรุงลง 55% (p = 0.0075) แต่กลุ่มความดันสูง (67.2% ของกลุ่มมีโรค หรือ 47.8% ของหมู่บ้าน) ยังใช้เครื่องปรุงเท่าคนปกติ (p = 0.941) ยืนยันผล <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al. (2026)</a></li>
+            <li><strong>คนอีสานปรับลิ้นได้จริงแต่ระบบเริ่มช้าเกินไป</strong> ผู้ป่วยโรคไต (7.8% ของกลุ่มมีโรค) ลดเครื่องปรุงลง 55% (p = 0.0075) แต่กลุ่มความดันสูง (67.2% ของกลุ่มมีโรค หรือ 47.8% ของหมู่บ้าน) ยังใช้เครื่องปรุงใกล้เคียงกับผู้ไม่มีโรค (p = 0.941) ยืนยันผล <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al. (2026)</a></li>
             <li><strong>อาหารซื้อคือความจำเป็นของวัยทำงาน</strong> วัย &lt; 60 ปีซื้ออาหารสูงกว่า 4 เท่า (p = 0.0373) และเมนูซื้อกว่าครึ่ง (54.5%) ยังเกิน 0.90% ขณะร้านเล็กมีซอสลดเค็ม &lt; 10%</li>
           </ul>
         </div>
@@ -1194,21 +1246,26 @@
           </div>
         </div>
       </div>
+
+      <div class="summary-bar">
+        <div class="summary-bar-tag">SUMMARY STATEMENT · สังเคราะห์สาระสำคัญและนัยสำคัญเชิงปฏิบัติ</div>
+        <p class="summary-bar-text"><strong>การผลักดันให้ชาวบ้านกุดหว้า หมู่ที่ 2 ลดปริมาณการบริโภคโซเดียมลงสู่เกณฑ์มาตรฐานได้อย่างเป็นรูปธรรมต้องเดินหน้าควบคู่กันทั้งสองมิติ</strong> คือการขยายผลบทเรียนความสำเร็จจากคลินิกโรคไตมาโค้ชกลุ่มความดันโลหิตสูงตั้งแต่เนิ่น ๆ พร้อมจุ่มเครื่องวัดสะท้อนผลหน้าหม้อแกงจริง ควบคู่กับการเพิ่มทางเลือกอาหารลดเค็มนอกบ้านผ่านความร่วมมือกับตลาดเช้า-เย็นและร้านประจำโดยมีงบกองทุนสุขภาพตำบลช่วยหนุนต้นทุน</p>
+      </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 07: 15-SLIDE 4K HD PRESENTATION VIEWER & GOOGLE SLIDES DECK     -->
+    <!-- TAB 07: 21-SLIDE 4K HD PRESENTATION VIEWER & GOOGLE SLIDES DECK     -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="panel-6">
       <div class="sec-header">
         <div>
-          <div class="eyebrow">07 / ULTRA-HD 4K SLIDE DECK &amp; GOOGLE SLIDES COMPANION</div>
-          <h2 class="sec-title">ชุดสไลด์นำเสนอ 15 หน้า (Minimal MUJI #FFFFFF · 4K 3996×2250 PNG &amp; Google Slides)</h2>
-          <p class="sec-sub">เลือกหมายเลขสไลด์ด้านล่างเพื่อตรวจดูภาพสไลด์ความละเอียดสูง (300–600 DPI) หรือคลิกเปิดแก้ไขและนำเสนอบน Google Slides ได้ทันที</p>
+          <div class="eyebrow">07 / ONE SLIDE ONE KEY MESSAGE · 21-SLIDE 4K DECK &amp; GOOGLE SLIDES</div>
+          <h2 class="sec-title">ชุดสไลด์นำเสนอ 21 หน้า (One Slide One Key Message · Minimal MUJI #FFFFFF · 4K PNG &amp; Google Slides)</h2>
+          <p class="sec-sub">ออกแบบตามหลัก 1 สไลด์ 1 ประเด็นสำคัญ ตัวอักษรขนาดใหญ่อ่านชัด พร้อม Summary Statement แบบไร้ทวิภาคทุกหน้า และเปิดนำเสนอบน Google Slides ได้ทันที</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิดใน Google Slides ↗</a>
-          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX</a>
+          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิดใน Google Slides (21 หน้า) ↗</a>
+          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX (21 หน้า)</a>
           <a class="btn-muji" id="btn-dl-png" href="./slides/slide-01.png" target="_blank" rel="noopener">เปิดไฟล์ PNG 4K หน้านี้ ↗</a>
         </div>
       </div>
@@ -1217,23 +1274,23 @@
         <div class="filter-group" id="slide-pills"></div>
         <div class="filter-group">
           <button type="button" class="btn-muji" onclick="setSlideViewer(currSlide - 1)">← สไลด์ก่อนหน้า</button>
-          <span id="slide-counter-lbl" style="font-size:12.5px;font-weight:700;color:var(--muji);padding:0 6px;">Slide 01 / 15</span>
+          <span id="slide-counter-lbl" style="font-size:12.5px;font-weight:700;color:var(--muji);padding:0 6px;">Slide 01 / 21</span>
           <button type="button" class="btn-muji" onclick="setSlideViewer(currSlide + 1)">สไลด์ถัดไป →</button>
         </div>
       </div>
 
       <div class="slide-stage">
         <div id="slide-caption-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:0 4px;text-align:left;">
-          <strong id="slide-title-lbl" style="font-size:14.5px;color:var(--ink);">01 · ปกและสรุปตัวชี้วัดหลัก (Executive Cover &amp; KPI Dashboard)</strong>
-          <span style="font-size:12px;color:var(--muted);">ความละเอียดภาพสไลด์ 3996 × 2250 px (4K) · ภาพประกอบ 4800 × 2280 px (5K 600 DPI)</span>
+          <strong id="slide-title-lbl" style="font-size:14.5px;color:var(--ink);">01 · ปกและสรุปสาระสำคัญภาพรวม (Executive Cover &amp; Overarching Summary)</strong>
+          <span style="font-size:12px;color:var(--muted);">ความละเอียดภาพสไลด์ 3840 × 2160 px (4K) · ภาพประกอบ 4800 × 2280 px (5K 600 DPI)</span>
         </div>
         <img id="slide-hd-img" src="./slides/slide-01.png" alt="Minimal MUJI Research Presentation Slide" onerror="handleSlideImgFallback(this)" />
         <div id="slide-fallback-box" style="display:none;padding:36px 24px;background:#ffffff;border:1px solid var(--border);border-radius:6px;">
-          <div class="eyebrow" style="margin-bottom:6px;">CLOUD &amp; GITHUB PAGES HIGH-DEF SLIDE DECK</div>
-          <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;" id="fb-slide-title">ชุดสไลด์นำเสนอ 15 หน้า พร้อมใช้งานบน Google Slides และ GitHub Pages</div>
-          <p style="font-size:13.5px;color:var(--sub);max-width:640px;margin:0 auto 16px;">ท่านกำลังเปิดไฟล์ HTML แบบเดี่ยวในหน้าต่างตัวอย่าง หากต้องการดูภาพสไลด์ 4K PNG ครบทั้ง 15 หน้าหรือนำเสนอแบบเต็มจอ สามารถเปิดผ่าน Google Slides หรือเว็บไซต์ GitHub Pages ได้โดยตรง</p>
+          <div class="eyebrow" style="margin-bottom:6px;">CLOUD &amp; GITHUB PAGES HIGH-DEF SLIDE DECK (21 SLIDES)</div>
+          <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;" id="fb-slide-title">ชุดสไลด์นำเสนอ 21 หน้า (One Slide One Key Message) พร้อมใช้งานบน Google Slides และ GitHub Pages</div>
+          <p style="font-size:13.5px;color:var(--sub);max-width:640px;margin:0 auto 16px;">ท่านกำลังเปิดไฟล์ HTML แบบเดี่ยวในหน้าต่างตัวอย่าง หากต้องการดูภาพสไลด์ 4K PNG ครบทั้ง 21 หน้าหรือนำเสนอแบบเต็มจอ สามารถเปิดผ่าน Google Slides หรือเว็บไซต์ GitHub Pages ได้โดยตรง</p>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (15 หน้า) ↗</a>
+            <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (21 หน้า) ↗</a>
             <a class="btn-muji" href="https://smartwoo.github.io/kudwa-moo2-salt-dashboard/" target="_blank" rel="noopener">เปิดแดชบอร์ด + สไลด์ 4K บน GitHub Pages ↗</a>
           </div>
         </div>
@@ -1243,7 +1300,7 @@
 
   <footer class="site-footer">
     <span>ภาควิชาเวชศาสตร์ชุมชน คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล · กลุ่มนักศึกษาแพทย์กุฉินารายณ์ ปีการศึกษา 2569</span>
-    <span>Minimal MUJI Edition (#FFFFFF) · ใช้ปุ่มลูกศรซ้าย/ขวา (← / →) เพื่อเลื่อนแท็บได้ทันที</span>
+    <span>Minimal MUJI Edition (#FFFFFF · 21 Slides One Key Message) · ใช้ปุ่มลูกศรซ้าย/ขวา (← / →) เพื่อเลื่อนแท็บได้ทันที</span>
   </footer>
 
   <script>
@@ -1269,21 +1326,27 @@
     ];
 
     const SLIDE_TITLES = [
-      "01 · ปกและสรุปตัวชี้วัดหลัก (Executive Cover & KPI Dashboard)",
-      "02 · ที่มาและความสำคัญของการศึกษา (Importance, Novelty, Timeliness & Implication)",
-      "03 · คำถามวิจัย 3 แกนเชื่อมโยง (Research Questions)",
-      "04 · วัตถุประสงค์การศึกษาและผลลัพธ์ส่งมอบ (Research Objectives)",
-      "05 · กรอบแนวคิด 3 การสำรวจ & ระบาดวิทยาแยกชั้นแหล่งอาหาร (Conceptual Framework)",
-      "06 · ระเบียบวิธีวิจัยและการคัดกรองคุณภาพข้อมูล STROBE (Methodology & Data QC)",
-      "07 · ผลพรรณนา 1/3 การจำแนกโรคแบบ Dichotomous Key & โครงข่ายอาหาร (N = 90)",
-      "08 · ผลพรรณนา 2/3 ความถี่เครื่องปรุงรส 8 ชนิดในครัวบ้าน (n = 76)",
-      "09 · ผลพรรณนา 3/3 ค่าตั้งต้นความเค็มอาหารจาก CHEM METER (n = 50 เมนู)",
-      "10 · สถิติอนุมาน 1/2 เปรียบเทียบแหล่งอาหาร & สมการถดถอย OLS + HC3",
-      "11 · สถิติอนุมาน 2/2 ช่องว่างระยะโรคเรื้อรัง (CKD vs HTN) & ความต่างตามช่วงวัย",
-      "12 · สรุป 1/4 อภิปรายผลการศึกษา (Discussion)",
-      "13 · สรุป 2/4 ประโยชน์ต่อองค์ความรู้ (Implications for Body of Knowledge)",
-      "14 · สรุป 3/4 ข้อเสนอแนะเชิงนโยบายและปฏิบัติการ (Policy & Practices)",
-      "15 · สรุป 4/4 ข้อจำกัดของการศึกษาและแหล่งอ้างอิงปฐมภูมิ (Limitations & References)"
+      "01 · ปกและสรุปสาระสำคัญภาพรวม (Executive Cover & Overarching Summary)",
+      "02 · ที่มาและความสำคัญ 1/2 ความสำคัญของปัญหาและบทเรียนความสำเร็จจากผู้ป่วยโรคไต",
+      "03 · ที่มาและความสำคัญ 2/2 ความใหม่ ความทันท่วงที และความจำเป็นต่อการปฏิบัติการ",
+      "04 · คำถามวิจัย 3 แกนเชื่อมโยง (Research Questions)",
+      "05 · วัตถุประสงค์การศึกษาและผลลัพธ์ส่งมอบ (Research Objectives)",
+      "06 · กรอบแนวคิด 1/2 การคิดเชิงระบบและ 3 การสำรวจเสริมพลังกัน",
+      "07 · กรอบแนวคิด 2/2 กรอบระบาดวิทยาแยกชั้นตามแหล่งที่มาของเมนูอาหาร",
+      "08 · ระเบียบวิธีวิจัยและการคัดกรองคุณภาพข้อมูล STROBE (N = 92 · 50 เมนูสะอาด)",
+      "09 · ผลพรรณนา 1/5 การจำแนกโรคประจำตัวแบบ Dichotomous Key → Zoom-In (N = 90 → n = 64)",
+      "10 · ผลพรรณนา 2/5 สัดส่วนแหล่งอาหารมื้อหลักและจุดบอดความชินลิ้นของบ้านทำกินเอง",
+      "11 · ผลพรรณนา 3/5 โครงข่ายจุดซื้ออาหารในหมู่บ้านและบริบทวัฒนธรรมภูไท",
+      "12 · ผลพรรณนา 4/5 ความถี่การใช้เครื่องปรุงรส 8 ชนิดในครัวบ้าน (n = 76)",
+      "13 · ผลพรรณนา 5/5 ค่าความเค็มตั้งต้นในอาหารจริงจากเครื่อง CHEM METER (n = 50 เมนู)",
+      "14 · สถิติอนุมาน 1/4 เปรียบเทียบอาหารทำเองกับซื้อ และข้อพิสูจน์การแยกชั้นวิเคราะห์",
+      "15 · สถิติอนุมาน 2/4 สมการถดถอยพหุคูณ OLS + HC3 ชี้เป้าผงปรุงรสซ้ำซ้อน (+0.51% NaCl)",
+      "16 · สถิติอนุมาน 3/4 ช่องว่างตามระยะโรคเรื้อรัง (ผู้ป่วยโรคไตลดลง 55% vs ความดันสูง)",
+      "17 · สถิติอนุมาน 4/4 ความแตกต่างตามช่วงวัย (แหล่งอาหารซื้อและสารชูรสยุคใหม่)",
+      "18 · สรุป 1/4 อภิปรายผลการศึกษาเชื่อมสถิติเข้ากับความชินลิ้นและชีวิตจริง",
+      "19 · สรุป 2/4 ประโยชน์ต่อองค์ความรู้และต้นแบบวิธีวิทยาสำรวจความเค็มชุมชน",
+      "20 · สรุป 3/4 ข้อเสนอแนะเชิงปฏิบัติการและนโยบายท้องถิ่นสำหรับทีมไม้เลื้อยและ กปท.",
+      "21 · สรุป 4/4 ข้อจำกัดของการศึกษา แหล่งอ้างอิงปฐมภูมิ 17 รายการ และบทสรุปส่งท้าย"
     ];
 
     const SEASONINGS = [
@@ -1600,12 +1663,13 @@
       document.getElementById("sim-who-txt").textContent = `คิดเป็น ${whoPct}% ของโควตาโซเดียมทั้งวัน (< 2,000 มก. · ซดน้ำแกง ${vol} มล.)`;
     }
 
-    // 15-Slide 4K High-Def Viewer
+    // 21-Slide 4K High-Def Viewer (One Slide One Key Message)
+    const TOTAL_SLIDES = 21;
     let currSlide = 1;
     function initSlideViewer() {
       const wrap = document.getElementById("slide-pills");
       let html = "";
-      for (let i = 1; i <= 15; i++) {
+      for (let i = 1; i <= TOTAL_SLIDES; i++) {
         const num = String(i).padStart(2, "0");
         html += `<button type="button" class="chip ${i === 1 ? 'active-red' : ''}" id="sp-${i}" onclick="setSlideViewer(${i})">${num}</button>`;
       }
@@ -1613,9 +1677,9 @@
     }
 
     function setSlideViewer(idx) {
-      currSlide = ((idx - 1 + 15) % 15) + 1;
+      currSlide = ((idx - 1 + TOTAL_SLIDES) % TOTAL_SLIDES) + 1;
       const num = String(currSlide).padStart(2, "0");
-      for (let i = 1; i <= 15; i++) {
+      for (let i = 1; i <= TOTAL_SLIDES; i++) {
         const el = document.getElementById(`sp-${i}`);
         if (el) el.className = i === currSlide ? "chip active-red" : "chip";
       }
@@ -1625,7 +1689,7 @@
       document.getElementById("slide-fallback-box").style.display = "none";
       img.src = url;
       document.getElementById("btn-dl-png").href = url;
-      document.getElementById("slide-counter-lbl").textContent = `Slide ${num} / 15`;
+      document.getElementById("slide-counter-lbl").textContent = `Slide ${num} / ${TOTAL_SLIDES}`;
       document.getElementById("slide-title-lbl").textContent = SLIDE_TITLES[currSlide - 1];
       document.getElementById("fb-slide-title").textContent = SLIDE_TITLES[currSlide - 1];
     }
