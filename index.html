@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บ้านกุดหว้า หมู่ที่ 2 · Minimal MUJI Research Dashboard (RACM 303 × ทีมไม้เลื้อย)</title>
+  <meta name="description" content="แดชบอร์ดและสไลด์นำเสนอผลการวิจัยภาคสนาม ระดับความเค็มในอาหาร แหล่งที่มาของมื้ออาหาร และปัจจัยที่เกี่ยวข้องของครัวเรือนบ้านกุดหว้า หมู่ที่ 2 อ.กุฉินารายณ์ จ.กาฬสินธุ์ (12 ธันวาคม 2569, N = 92)" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #faf8f5;
+      --soft: #f4f1ec;
+      --tint-red: #fdf6f6;
+      --tint-sage: #f5f8f5;
+      --border: #e2ddd5;
+      --border-strong: #c8c1b6;
+      --ink: #2c2a29;
+      --sub: #5c5854;
+      --muted: #8a847c;
+      --muji: #7f0019;
+      --terra: #b84a39;
+      --kraft: #a67c52;
+      --sand: #d4b48c;
+      --sage: #526b54;
+      --slate: #4a5d6e;
+      --track: #efece6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--muji);
+      text-decoration: underline;
+      text-decoration-color: rgba(127, 0, 25, 0.35);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+    a:hover { text-decoration-color: var(--muji); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px 0;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+    .muji-mark {
+      width: 4px;
+      height: 38px;
+      background: var(--muji);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muji);
+      line-height: 1.2;
+    }
+    h1.site-title {
+      margin: 2px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-muji {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-muji:hover {
+      border-color: var(--border-strong);
+      background: var(--soft);
+    }
+    .btn-muji.primary {
+      background: var(--muji);
+      border-color: var(--muji);
+      color: #ffffff;
+    }
+    .btn-muji.primary:hover { background: #640014; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sub);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--muji);
+      font-weight: 700;
+      border-bottom-color: var(--muji);
+    }
+
+    main.container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sec-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .sec-title {
+      margin: 4px 0 4px;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .sec-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-desc-top { display: grid; grid-template-columns: 1.18fr 0.94fr 0.88fr; gap: 18px; }
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-desc-top { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      main.container { padding: 20px 16px 44px; }
+      .topbar-inner { padding: 12px 16px 0; }
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .card.paper { background: var(--paper); }
+    .card.tint-red { background: var(--tint-red); border-color: rgba(127, 0, 25, 0.35); }
+    .card.tint-sage { background: var(--tint-sage); border-color: rgba(82, 107, 84, 0.35); }
+    .card-spine {
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      background: var(--muji);
+    }
+    .card-spine.slate { background: var(--slate); }
+    .card-spine.kraft { background: var(--kraft); }
+    .card-spine.sage { background: var(--sage); }
+
+    .kpi-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+    .kpi-val {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 6px 0 4px;
+      color: var(--ink);
+    }
+    .kpi-val.red { color: var(--muji); }
+    .kpi-val.sage { color: var(--sage); }
+    .kpi-val.slate { color: var(--slate); }
+    .kpi-val.kraft { color: var(--kraft); }
+    .kpi-desc { font-size: 13px; color: var(--sub); margin: 0; line-height: 1.45; }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clean-list li {
+      font-size: 13.8px;
+      color: var(--sub);
+      line-height: 1.55;
+    }
+    .clean-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .bar-row { margin-bottom: 11px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.8px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--track);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill { height: 100%; transition: width 0.3s ease; }
+
+    /* Dichotomous Key -> Zoom-In Styling */
+    .dicho-step-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .dicho-split-bar {
+      display: flex;
+      gap: 3px;
+      height: 36px;
+      width: 100%;
+    }
+    .dicho-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      border-radius: 5px;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dicho-connector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 20px;
+      margin: 4px 0 4px;
+      color: var(--muji);
+      font-size: 11.8px;
+      font-weight: 700;
+    }
+    .dicho-zoom-box {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--muji);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .chip.active-red {
+      background: var(--muji);
+      border-color: var(--muji);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .input-muji, .select-muji {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      outline: none;
+    }
+    .input-muji:focus, .select-muji:focus { border-color: var(--muji); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table.muji-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    table.muji-table th {
+      background: var(--paper);
+      color: var(--sub);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    table.muji-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    table.muji-table tr:last-child td { border-bottom: none; }
+    table.muji-table tr:hover td { background: var(--paper); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+    .badge.vhigh { background: var(--tint-red); color: var(--muji); border-color: rgba(127, 0, 25, 0.3); }
+    .badge.high { background: #fff6f2; color: var(--terra); border-color: rgba(184, 74, 57, 0.3); }
+    .badge.mod { background: var(--paper); color: var(--kraft); border-color: rgba(166, 124, 82, 0.35); }
+    .badge.low { background: var(--tint-sage); color: var(--sage); border-color: rgba(82, 107, 84, 0.35); }
+
+    .toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .toggle-card:hover { border-color: var(--border-strong); }
+    .toggle-card.checked { background: var(--tint-red); border-color: var(--muji); }
+    .toggle-card input { accent-color: var(--muji); margin-top: 4px; transform: scale(1.15); }
+
+    .node-btn { cursor: pointer; transition: opacity 0.15s ease; }
+    .node-btn:hover { opacity: 0.85; }
+
+    .slide-stage {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .slide-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px 36px;
+      max-width: 1280px;
+      margin: 0 auto;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="muji-mark"></div>
+          <div>
+            <div class="eyebrow">RACM 303 COMMUNITY MEDICINE I · KUD WA MOO 2 × ทีมไม้เลื้อย (12 DEC 2026)</div>
+            <h1 class="site-title">ระดับความเค็มในอาหาร แหล่งที่มาของมื้ออาหาร และปัจจัยที่เกี่ยวข้อง บ้านกุดหว้า หมู่ที่ 2</h1>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button id="btn-prev" class="btn-muji" type="button" title="หน้าก่อนหน้า (ลูกศรซ้าย)">← ก่อนหน้า</button>
+          <span id="step-indicator" style="font-size:12px;font-weight:700;color:var(--sub);padding:0 6px;">01 / 07</span>
+          <button id="btn-next" class="btn-muji" type="button" title="หน้าถัดไป (ลูกศรขวา)">ถัดไป →</button>
+          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (15 หน้า) ↗</a>
+        </div>
+      </div>
+      <nav class="tabs-bar" aria-label="หมวดเนื้อหาแดชบอร์ด">
+        <button class="tab-btn active" data-tab="0" type="button">01 ที่มา คำถาม &amp; วัตถุประสงค์</button>
+        <button class="tab-btn" data-tab="1" type="button">02 กรอบแนวคิด &amp; วิธีวิจัย</button>
+        <button class="tab-btn" data-tab="2" type="button">03 ข้อมูลพรรณนา (Dichotomous Key &amp; เครื่องปรุง)</button>
+        <button class="tab-btn" data-tab="3" type="button">04 สำรวจความเค็ม 50 เมนูจริง</button>
+        <button class="tab-btn" data-tab="4" type="button">05 สถิติอนุมาน &amp; จำลองลดเค็ม</button>
+        <button class="tab-btn" data-tab="5" type="button">06 สรุป อภิปราย ข้อเสนอแนะ &amp; ข้อจำกัด</button>
+        <button class="tab-btn" data-tab="6" type="button">07 สไลด์นำเสนอ 15 หน้า (4K HD)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================================================================== -->
+    <!-- TAB 01: BACKGROUND, RESEARCH QUESTIONS & OBJECTIVES                 -->
+    <!-- =================================================================== -->
+    <section class="tab-panel active" id="panel-0">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">01 / EXECUTIVE SNAPSHOT &amp; STUDY RATIONALE</div>
+          <h2 class="sec-title">ที่มาและความสำคัญของการศึกษา คำถามวิจัย และวัตถุประสงค์</h2>
+          <p class="sec-sub">เชื่อมช่องว่างหลักฐานระดับชาติสู่ข้อมูลระดับหมู่บ้านที่ทีมสหวิชาชีพปฐมภูมิ ("ทีมไม้เลื้อย") ต้องใช้ตัดสินใจทั้งในคลินิกและร้านรายย่อย</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-muji" href="https://docs.google.com/spreadsheets/d/1Pz0AKE1WXL2X4oTM9EHo0F9y3yCX-5WddXVUGf4XGBA/edit?usp=sharing" target="_blank" rel="noopener">ชุดข้อมูลภาคสนามจริง (N = 92) ↗</a>
+          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX (5K)</a>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="card paper">
+          <div class="card-spine slate"></div>
+          <div class="kpi-tag">01 / FIELD COVERAGE</div>
+          <div class="kpi-val slate">N = 92 ราย</div>
+          <p class="kpi-desc">สำรวจครบ 10 โซนหมู่บ้าน (90 ครัวเรือน + 2 อสม.) ยินยอม 100% · มีโรคประจำตัว 71.1% (64/90 บ้าน)</p>
+        </div>
+        <div class="card tint-red">
+          <div class="card-spine"></div>
+          <div class="kpi-tag">02 / BASELINE SALINITY</div>
+          <div class="kpi-val red">76.0% เค็มมาก</div>
+          <p class="kpi-desc">จากเมนูสะอาด n = 50 เมนู เกินเกณฑ์ &gt; 0.90% NaCl (มัธยฐาน 1.34%, เฉลี่ย 1.30 ± 0.51%)</p>
+        </div>
+        <div class="card paper">
+          <div class="card-spine"></div>
+          <div class="kpi-tag">03 / PRIMARY DRIVER</div>
+          <div class="kpi-val red">+0.51% NaCl</div>
+          <p class="kpi-desc">บ้านที่ใช้ผงปรุงรสซ้ำซ้อนบนฐานเกลือ-ปลาร้าเค็มสูงขึ้นอย่างมีนัยสำคัญ (Adjusted HC3 p = 0.0096**)</p>
+        </div>
+        <div class="card tint-sage">
+          <div class="card-spine sage"></div>
+          <div class="kpi-tag">04 / UPSTREAM GAP</div>
+          <div class="kpi-val sage">ความดัน 47.8%</div>
+          <p class="kpi-desc">คิดเป็น 67.2% ของกลุ่มที่มีโรคประจำตัว ยังไม่ลดเครื่องปรุง (p = 0.941) ต่างจากโรคไตที่ลดลง 55% (p = 0.0075**)</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:26px;">
+        <div class="card">
+          <div class="eyebrow">IMPORTANCE OF PROBLEM</div>
+          <div class="card-title">1. ความสำคัญของปัญหาและสัญญาณบวก</div>
+          <ul class="clean-list">
+            <li><strong>คนไทยกินเค็มเกินเกณฑ์ 88.2%</strong> ค่าเฉลี่ยปัสสาวะ 24 ชม. ล่าสุดอยู่ที่ 3,650.2 มก./วัน ไม่ลดลงจาก 3,636 มก./วัน เกินเกณฑ์ <a href="https://www.who.int/publications/i/item/9789241504836" target="_blank" rel="noopener">WHO (2012)</a> (<a href="https://doi.org/10.1111/jch.14147" target="_blank" rel="noopener">Chailimpamontree et al., 2021</a>; <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al., 2026</a>)</li>
+            <li><strong>จุดบอดของความชินลิ้น 70%</strong> ผู้บริโภค 7 ใน 10 คิดว่าเลี่ยงเค็มแล้ว แต่อาหารพื้นบ้านจริงยังเค็มเกินเกณฑ์ 40–89% (<a href="https://doi.org/10.1017/S002966512510133X" target="_blank" rel="noopener">Petchoo et al., 2025</a>)</li>
+            <li><strong>บทเรียนขยายผลก่อนไตเสื่อม</strong> ผู้ป่วยโรคไตระยะ 3–5 ลดเค็มได้จริง (AOR 0.39) ต่างจากกลุ่มเสี่ยงความดันสูงที่ยังกินเค็มสูง (AOR 1.64)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="eyebrow" style="color:var(--slate);">NOVELTY OF KNOWLEDGE GAP</div>
+          <div class="card-title">2. ความใหม่ของการปิดช่องว่างความรู้</div>
+          <ul class="clean-list">
+            <li><strong>เชื่อม 3 การสำรวจที่เคยแยกส่วน</strong> งานเดิมมักถามพฤติกรรมแยกจากการสุ่มวัดเฉพาะจุด (<a href="https://ddc.moph.go.th/dncd/journal_detail.php?publish=17525" target="_blank" rel="noopener">กองโรคไม่ติดต่อ, 2567</a>; <a href="https://he02.tci-thaijo.org/index.php/Jolbcnm/article/view/163879" target="_blank" rel="noopener">พัศมัย เอกก้านตรง และคณะ, 2561</a>) จึงชี้ไม่ได้ว่าความเค็มหลักมาจากหม้อบ้านหรือร้านจุดใด</li>
+            <li><strong>แยกชั้นอาหารทำเองออกจากอาหารซื้อ</strong> ผสานค่า % NaCl จริง โครงข่ายร้านประจำ และบริบทภูไทแบบเปิดกว้าง เพื่อชี้ตัวเครื่องปรุงในครัวจริงโดยไม่ถูกรสมือร้านค้าบดบัง</li>
+          </ul>
+        </div>
+        <div class="card tint-red">
+          <div class="eyebrow">TIMELINESS &amp; REQUIRED FOR IMPLICATION</div>
+          <div class="card-title">3. ความทันท่วงทีและความจำเป็นต่อการปฏิบัติ</div>
+          <ul class="clean-list">
+            <li><strong>จังหวะนโยบายและเครื่องมือพร้อมใช้</strong> ทำทันทีหลังผล NHES VII ข้อค้นพบร้านรายย่อยมีซอสลดเค็ม &lt; 10% (<a href="https://drive.google.com/file/d/1g05Z8ljz16rtCgzyaQyd5EtTkpYT0FJg/view?usp=sharing" target="_blank" rel="noopener">สัมฤทธิ์ ศรีธำรงสวัสดิ์ และคณะ, 2568</a>) และ CHEM METER ขึ้นบัญชีนวัตกรรมไทย รหัส 12010021 (<a href="https://innovation.bb.go.th/PDF/12010021.pdf" target="_blank" rel="noopener">สำนักงบประมาณ, 2569</a>)</li>
+            <li><strong>จำเป็นต่อแผนสุขภาพตำบล</strong> ทีมไม้เลื้อยและ กปท. ต้องมีค่าตั้งต้น (Baseline KPI) และเป้าเครื่องปรุง/ร้านค้าหลักก่อนจัดสรรงบประมาณ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card paper">
+        <div class="eyebrow">1-TO-1 INTERNAL ALIGNMENT</div>
+        <div class="card-title">ความสอดคล้องแบบหนึ่งต่อหนึ่งระหว่างคำถามวิจัยและวัตถุประสงค์การศึกษา</div>
+        <div class="table-wrap" style="background:var(--bg);margin-top:10px;">
+          <table class="muji-table">
+            <thead>
+              <tr>
+                <th style="width:12%;">แกนศึกษา</th>
+                <th style="width:44%;">คำถามวิจัย (Research Questions)</th>
+                <th style="width:44%;">วัตถุประสงค์การศึกษา (Research Objectives)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ลำดับที่ 1</strong><br/><span style="color:var(--muji);font-size:12px;">Baseline KPI</span></td>
+                <td>อาหารในครัวเรือนบ้านกุดหว้า หมู่ที่ 2 มีค่าความเค็มของส่วนของเหลว (% NaCl จาก CHEM METER) เฉลี่ยและมัธยฐานเท่าใด และเกินเกณฑ์เค็มมาก (&gt; 0.90% และ &gt; 1.20%) ร้อยละเท่าใดตามหมวดอาหาร</td>
+                <td>เพื่อประเมินค่าเฉลี่ย มัธยฐาน พิสัยควอไทล์ และสัดส่วนอาหารระดับเค็มมากจำแนกตามหมวดเมนู 6 กลุ่ม และแหล่งที่มา สำหรับใช้เป็นตัวชี้วัดตั้งต้นของพื้นที่</td>
+              </tr>
+              <tr>
+                <td><strong>ลำดับที่ 2</strong><br/><span style="color:var(--slate);font-size:12px;">OLS + HC3</span></td>
+                <td>ความเค็มต่างกันระหว่างทำเองกับซื้อหรือไม่ ความถี่เครื่องปรุง 8 ชนิด อายุ และระยะโรคเรื้อรังสัมพันธ์กับ % NaCl ในชั้นทำเองอย่างไร และกลุ่มวัยใดพึ่งพาร้านค้าจุดใด</td>
+                <td>เพื่อเปรียบเทียบแหล่งอาหาร วิเคราะห์สมการถดถอยพหุคูณ (OLS + HC3) ในชั้นอาหารทำเอง จำแนกโรคแบบ Dichotomous Key และทดสอบความต่างระหว่างผู้ป่วยโรคไต ความดันสูง และช่วงวัย</td>
+              </tr>
+              <tr>
+                <td><strong>ลำดับที่ 3</strong><br/><span style="color:var(--sage);font-size:12px;">Contextual</span></td>
+                <td>เหตุผลด้านความชินลิ้น ความกังวลผงชูรสร้านค้า ภาระครอบครัว และวัฒนธรรมภูไท อธิบายพฤติกรรมการปรุงและการซื้ออาหารอย่างไร</td>
+                <td>เพื่อสังเคราะห์เหตุผลเชิงคุณภาพของครัวเรือนร่วมกับข้อมูลบริบทชุมชนจาก อสม. สู่ข้อเสนอแนะเชิงนโยบายและปฏิบัติการคู่ขนานร่วมกับทีมไม้เลื้อย</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 02: CONCEPTUAL FRAMEWORK & METHODOLOGY (STROBE)                 -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-1">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">02 / CONCEPTUAL FRAMEWORK &amp; STROBE METHODOLOGY</div>
+          <h2 class="sec-title">กรอบแนวคิด 2 ระดับ และระเบียบวิธีวิจัยพร้อมการคัดกรองคุณภาพข้อมูล</h2>
+          <p class="sec-sub">คลิกที่แต่ละกล่องในกรอบแนวคิดด้านล่างเพื่อดูนิยามตัวแปรและผลลัพธ์จริงที่ตรวจพบในภาคสนาม</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <div class="eyebrow">INTERACTIVE CONCEPTUAL MAP (CLICK ANY NODE)</div>
+          <div class="card-title">ผัง 3 การสำรวจเสริมพลังกัน → กรอบระบาดวิทยาแยกชั้นแหล่งอาหาร</div>
+          <svg viewBox="0 0 680 390" style="width:100%;height:auto;display:block;" aria-label="กรอบแนวคิดการศึกษา">
+            <rect x="10" y="12" width="210" height="76" rx="5" fill="#faf8f5" stroke="#4a5d6e" stroke-width="1.5" class="node-btn" onclick="selectNode('s1')" />
+            <rect x="10" y="12" width="5" height="76" fill="#4a5d6e" />
+            <text x="26" y="36" font-size="12.5" font-weight="700" fill="#4a5d6e">1. สำรวจแหล่งอาหาร &amp; เครือข่าย</text>
+            <text x="26" y="56" font-size="11.5" fill="#5c5854">ความถี่เครื่องปรุง 8 ชนิด + ร้านประจำ</text>
+            <text x="26" y="73" font-size="11" fill="#8a847c">(N = 90 บ้าน · ทำเอง 76 / ซื้อ 14)</text>
+
+            <rect x="10" y="138" width="210" height="76" rx="5" fill="#faf8f5" stroke="#a67c52" stroke-width="1.5" class="node-btn" onclick="selectNode('s2')" />
+            <rect x="10" y="138" width="5" height="76" fill="#a67c52" />
+            <text x="26" y="162" font-size="12.5" font-weight="700" fill="#a67c52">2. สำรวจบริบทชุมชนเปิดกว้าง</text>
+            <text x="26" y="182" font-size="11.5" fill="#5c5854">ความชินลิ้น วัฒนธรรมภูไท งานบุญ</text>
+            <text x="26" y="199" font-size="11" fill="#8a847c">(อสม. C3, D09 + เหตุผล 90 บ้าน)</text>
+
+            <rect x="10" y="264" width="210" height="76" rx="5" fill="#fdf6f6" stroke="#7f0019" stroke-width="1.5" class="node-btn" onclick="selectNode('s3')" />
+            <rect x="10" y="264" width="5" height="76" fill="#7f0019" />
+            <text x="26" y="288" font-size="12.5" font-weight="700" fill="#7f0019">3. วัดความเค็มตั้งต้น CHEM METER</text>
+            <text x="26" y="308" font-size="11.5" fill="#5c5854">รหัส 12010021 · % NaCl ของเหลว</text>
+            <text x="26" y="325" font-size="11" fill="#7f0019">(n = 50 เมนูสะอาด ใน 40 บ้าน)</text>
+
+            <line x1="115" y1="138" x2="115" y2="92" stroke="#7f0019" stroke-width="1.8" stroke-dasharray="4,3" />
+            <polygon points="115,89 111,97 119,97" fill="#7f0019" />
+            <rect x="34" y="102" width="162" height="24" rx="4" fill="#fdf6f6" stroke="#7f0019" stroke-width="1" />
+            <text x="115" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f0019">เพิ่มความลึกของการวิเคราะห์</text>
+
+            <rect x="275" y="14" width="390" height="72" rx="5" fill="#faf8f5" stroke="#c8c1b6" stroke-width="1.5" class="node-btn" onclick="selectNode('conf')" />
+            <text x="470" y="37" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c2a29">ตัวแปรร่วมและตัวแปรกวนที่ควบคุม (Covariates &amp; Confounders)</text>
+            <text x="470" y="57" text-anchor="middle" font-size="11.5" fill="#5c5854">อายุ · หมวดเมนู 6 กลุ่ม · โรคเรื้อรัง (มีโรค 71.1% [64/90] · HTN 47.8% vs CKD 5.6%)</text>
+
+            <rect x="275" y="140" width="175" height="84" rx="5" fill="#ffffff" stroke="#4a5d6e" stroke-width="1.5" class="node-btn" onclick="selectNode('exp')" />
+            <text x="362" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5d6e">ความถี่เครื่องปรุง 8 ชนิด</text>
+            <text x="362" y="185" text-anchor="middle" font-size="11" fill="#5c5854">ฐานเกลือ-น้ำปลา-ปลาร้า</text>
+            <text x="362" y="203" text-anchor="middle" font-size="11" fill="#7f0019">+ ผงปรุงรสซ้ำซ้อน / คะแนนสะสม</text>
+
+            <rect x="495" y="140" width="170" height="84" rx="5" fill="#fdf6f6" stroke="#7f0019" stroke-width="1.8" class="node-btn" onclick="selectNode('out')" />
+            <text x="580" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f0019">ค่าความเค็ม (% NaCl)</text>
+            <text x="580" y="185" text-anchor="middle" font-size="11" fill="#2c2a29">มัธยฐาน 1.34% · เฉลี่ย 1.30%</text>
+            <text x="580" y="203" text-anchor="middle" font-size="11" fill="#7f0019">เค็มมาก &gt;0.90% = 76.0%</text>
+
+            <line x1="450" y1="182" x2="489" y2="182" stroke="#7f0019" stroke-width="2.4" />
+            <polygon points="494,182 485,177 485,187" fill="#7f0019" />
+            <line x1="415" y1="86" x2="375" y2="136" stroke="#8a847c" stroke-width="1.5" />
+            <line x1="525" y1="86" x2="565" y2="136" stroke="#8a847c" stroke-width="1.5" />
+
+            <rect x="275" y="266" width="390" height="74" rx="5" fill="#f5f8f5" stroke="#526b54" stroke-width="1.5" class="node-btn" onclick="selectNode('strat')" />
+            <text x="470" y="290" text-anchor="middle" font-size="12.5" font-weight="700" fill="#526b54">ตัวแปรแยกชั้นวิเคราะห์ (Stratification) แหล่งที่มาของเมนูอาหาร</text>
+            <text x="470" y="310" text-anchor="middle" font-size="11.5" fill="#2c2a29">แยกเมนูทำเอง (n = 39 เมนู / 32 บ้าน) ออกจากเมนูซื้อ (n = 11 เมนู / 10 บ้าน)</text>
+            <text x="470" y="327" text-anchor="middle" font-size="11" fill="#526b54">ทำให้สัญญาณผงปรุงรสชัดเจนขึ้นจาก p = 0.0535 เป็น p = 0.0087**</text>
+            <line x1="470" y1="266" x2="470" y2="190" stroke="#526b54" stroke-width="1.8" stroke-dasharray="4,3" />
+          </svg>
+        </div>
+
+        <div class="card paper" id="node-inspector">
+          <div class="card-spine"></div>
+          <div class="eyebrow" id="insp-tag">SELECTED COMPONENT · CLICK DIAGRAM TO INSPECT</div>
+          <div class="card-title" id="insp-title">ตัวแปรแยกชั้นการวิเคราะห์ แหล่งที่มาของอาหาร (ทำเอง vs ซื้อมา)</div>
+          <div id="insp-body" style="font-size:14px;color:var(--sub);line-height:1.65;">
+            <p style="margin-top:0;"><strong>เหตุผลเชิงระบาดวิทยา</strong> รสมือของแกงถุงหรือส้มตำที่ซื้อมาจากตลาดไม่ได้เกิดจากขวดเครื่องปรุงในครัวของผู้ซื้อ หากนำมาวิเคราะห์ปนกันจะเจือจางความสัมพันธ์จริงของเครื่องปรุงในบ้าน</p>
+            <p><strong>ข้อพิสูจน์จากข้อมูลจริงของหมู่ที่ 2</strong> เมื่อวิเคราะห์รวมทุกเมนู ความสัมพันธ์ของผงปรุงรสมีค่า Spearman rho = +0.334 (p = 0.0535) แต่เมื่อแยกชั้นเฉพาะเมนูทำเองที่บ้าน (n = 30 บ้านที่มีข้อมูลครบ) ความสัมพันธ์ชัดเจนทันทีเป็น <strong>rho = +0.470 (p = 0.0087**)</strong> และในสมการพหุคูณ OLS + HC3 มีค่า <strong>Adjusted β = +0.51% NaCl (p = 0.0096**)</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">STROBE PARTICIPANT &amp; DATA QUALITY PIPELINE</div>
+        <div class="card-title">ลำดับการคัดกรองผู้ให้ข้อมูลและคุณภาพข้อมูลความเค็ม (12 ธันวาคม 2569 ครบ 10 โซน A–J)</div>
+        <div class="grid-4" style="margin-top:14px;">
+          <div class="card paper">
+            <div class="kpi-tag">STEP 01 · RAW FORM</div>
+            <div class="kpi-val" style="font-size:24px;">N = 94 แถว</div>
+            <p class="kpi-desc">ยินยอมเข้าร่วม 100% คัดออกข้อมูลทดสอบระบบล่วงหน้าวันที่ 11 ธ.ค. 2569 จำนวน 2 แถว (รหัส A01, B25 ซึ่งตั้งค่า Use? = FALSE แล้ว)</p>
+          </div>
+          <div class="card paper">
+            <div class="kpi-tag">STEP 02 · FIELD DAY</div>
+            <div class="kpi-val slate" style="font-size:24px;">N = 92 รายจริง</div>
+            <p class="kpi-desc">แยกหน่วยวิเคราะห์เป็น <strong>90 ครัวเรือน</strong> (ทำเองหลัก 76 / ซื้อหลัก 14) และ <strong>อสม. 2 ท่าน</strong> (รหัส C3, D09 สำรวจบริบทภูไท)</p>
+          </div>
+          <div class="card tint-red">
+            <div class="kpi-tag">STEP 03 · QUALITY QC</div>
+            <div class="kpi-val red" style="font-size:24px;">n = 50 เมนูสะอาด</div>
+            <p class="kpi-desc">จากตัวเลข 52 รายการ (42 บ้าน) คัดออกรหัสไม่มีตัวอย่าง <strong>A1 = 99.00</strong> และค่าฉลากนมโรคไต <strong>E10 = 92.64 มก.</strong> เหลือ 40 บ้าน (ทำเอง 39 / ซื้อ 11 เมนู)</p>
+          </div>
+          <div class="card tint-sage">
+            <div class="kpi-tag">STEP 04 · MULTIVARIABLE</div>
+            <div class="kpi-val sage" style="font-size:24px;">n = 30 บ้านทำเอง</div>
+            <p class="kpi-desc">ครบตัวแปรความถี่เครื่องปรุง 8 ชนิด อายุ และโรคเรื้อรัง (ตรวจไม่พบอคติการมีอาหารคงเหลือช่วงสาย ทำเอง 44.7% vs ซื้อ 42.9%, p = 1.000)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 03: DESCRIPTIVE STUDY (DICHOTOMOUS KEY, NETWORK & 8 SEASONINGS) -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-2">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">03 / KEY FINDINGS FROM DESCRIPTIVE STUDY (PART 1 &amp; 2)</div>
+          <h2 class="sec-title">ข้อมูลเชิงพรรณนา การจำแนกโรคประจำตัวแบบ Dichotomous Key โครงข่ายแหล่งซื้อ และเครื่องปรุง 8 ชนิด</h2>
+          <p class="sec-sub">จำแนกครัวเรือนตามการมี/ไม่มีโรคประจำตัวก่อน (71.1% vs 28.9%) แล้วเจาะลึกสัดส่วนชนิดโรคในกลุ่มที่มีโรคประจำตัว (n = 64 บ้าน)</p>
+        </div>
+      </div>
+
+      <div class="grid-desc-top" style="margin-bottom:22px;">
+        <!-- DICHOTOMOUS KEY -> ZOOM-IN MORBIDITY CARD -->
+        <div class="card">
+          <div class="eyebrow">DICHOTOMOUS MORBIDITY KEY &amp; ZOOM-IN (N = 90)</div>
+          <div class="card-title">อายุและการจำแนกโรคประจำตัวเรื้อรังในครัวเรือน</div>
+
+          <div style="background:var(--paper);border:1px solid var(--border);border-radius:5px;padding:7px 11px;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;">
+            <span><strong>อายุเฉลี่ย 61.1 ± 13.8 ปี</strong> (มัธยฐาน 61, ช่วง 25–87 ปี)</span>
+            <span style="color:var(--slate);font-weight:700;">ผู้สูงอายุ ≥ 60 ปี 56.7% (51/90)</span>
+          </div>
+
+          <!-- STEP 1: DICHOTOMOUS KEY (N = 90 = 100%) -->
+          <div class="dicho-step-lbl">
+            <span>ขั้นที่ 1 จำแนกการมีโรคประจำตัว (Dichotomous Key · N = 90 บ้าน)</span>
+            <span style="color:var(--muted);font-weight:600;">100%</span>
+          </div>
+          <div class="dicho-split-bar">
+            <div class="dicho-seg" style="width:71.1%;background:var(--ink);" title="มีโรคประจำตัวเรื้อรังอย่างน้อย 1 โรค จำนวน 64 จาก 90 ครัวเรือน (71.1%)">
+              มีโรคประจำตัว 71.1% (64/90 บ้าน)
+            </div>
+            <div class="dicho-seg" style="width:28.9%;background:var(--sage);" title="ไม่มีโรคประจำตัว จำนวน 26 จาก 90 ครัวเรือน (28.9%)">
+              ไม่มีโรค 28.9% (26)
+            </div>
+          </div>
+
+          <div class="dicho-connector">
+            <span style="font-size:16px;line-height:1;">↳</span>
+            <span>Zoom-in เฉพาะกลุ่มที่มีโรคประจำตัว (n = 64 บ้าน = 100% ของกลุ่มมีโรค)</span>
+          </div>
+
+          <!-- STEP 2: ZOOM-IN INSIDE n = 64 -->
+          <div class="dicho-zoom-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+              <span style="font-size:12.2px;font-weight:700;color:var(--muji);">ขั้นที่ 2 แจกแจงชนิดโรคในกลุ่มมีโรค (n = 64)</span>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="chip active-red" id="btn-denom-64" style="padding:2px 8px;font-size:11px;" onclick="setMorbidityDenom('64')">% ในกลุ่มมีโรค (n=64)</button>
+                <button type="button" class="chip" id="btn-denom-90" style="padding:2px 8px;font-size:11px;" onclick="setMorbidityDenom('90')">% ทั้งหมู่บ้าน (N=90)</button>
+              </div>
+            </div>
+
+            <!-- Multimorbidity sub-split inside n = 64 -->
+            <div style="display:flex;height:24px;border-radius:4px;overflow:hidden;border:1px solid var(--border);margin-bottom:11px;font-size:11.2px;font-weight:700;">
+              <div style="width:73.44%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;" title="มีหลายโรคร่วมตั้งแต่ 2 โรคขึ้นไป 47/64 บ้าน (73.4% ของกลุ่มมีโรค หรือ 52.2% ของหมู่บ้าน)">
+                หลายโรคร่วม (≥ 2 โรค) 73.4% (47/64)
+              </div>
+              <div style="width:26.56%;background:#ffffff;color:var(--ink);display:flex;align-items:center;justify-content:center;" title="มีโรคประจำตัวเพียง 1 โรค 17/64 บ้าน (26.6% ของกลุ่มมีโรค หรือ 18.9% ของหมู่บ้าน)">
+                1 โรค 26.6% (17)
+              </div>
+            </div>
+
+            <div id="morbidity-zoom-bars"></div>
+
+            <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="chip" id="btn-toggle-minor" style="font-size:11.2px;padding:3px 9px;" onclick="toggleMinorDiseases()">+ แยกดูโรคย่อยในกลุ่มอื่นๆ (16 บ้าน)</button>
+              <span style="font-size:11px;color:var(--muted);">* 1 ครัวเรือนมีได้มากกว่า 1 โรค</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow" style="color:var(--slate);">MEAL SOURCE &amp; PALATE BLIND SPOT</div>
+          <div class="card-title">แหล่งอาหารหลัก &amp; จุดบอดของคนทำกินเอง</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>ทำอาหารเองเป็นหลัก</strong> (76/90 บ้าน)</span><strong>84.4%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:84.4%;background:var(--slate);"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:16px;">
+            <div class="bar-meta"><span><strong>ซื้ออาหารนอกบ้านเป็นหลัก</strong> (14/90 บ้าน · วัดจริง 22% เมนูซื้อ)</span><strong>15.6%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15.6%;background:var(--kraft);"></div></div>
+          </div>
+          <div class="card tint-red" style="padding:12px 14px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--muji);margin-bottom:6px;">เหตุผลที่เลือกทำกินเอง (n = 76 บ้าน)</div>
+            <ul class="clean-list" style="gap:6px;">
+              <li style="font-size:12.8px;"><strong>47.4% (36 บ้าน)</strong> ปรุงเองถูกปาก แซ่บ และนัวกว่าซื้อ</li>
+              <li style="font-size:12.8px;"><strong>25.0% (19 บ้าน)</strong> ตั้งใจทำเองเพื่อเลี่ยงชูรส/รสดีจากร้านค้า</li>
+              <li style="font-size:12.8px;"><strong>19.7% (15 บ้าน)</strong> ประหยัดและสะดวก · <strong>18.4%</strong> ปลูกผัก/หาปลาเอง</li>
+              <li style="font-size:12.8px;"><strong>10.5% (8 บ้าน)</strong> ทำเองเพื่อคุมโรคตามแพทย์แนะนำ</li>
+              <li style="font-size:12.8px;color:var(--muji);"><strong>ข้อค้นพบจริง</strong> แม้ 1 ใน 4 ตั้งใจเลี่ยงชูรสร้านค้า แต่หม้อแกงทำเองกลับเค็มเกินเกณฑ์ถึง 82.1%</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card paper">
+          <div class="eyebrow" style="color:var(--kraft);">VENDOR NETWORK &amp; VHV INSIGHTS</div>
+          <div class="card-title">โครงข่ายแหล่งซื้อ &amp; บริบทวัฒนธรรมภูไท</div>
+          <ul class="clean-list">
+            <li><strong>ศูนย์รวมที่ 1 ตลาดเช้า–ตลาดเย็น–ติดเซเว่น (57.1%)</strong> แหล่งรวมแกงถุง น้ำพริก กับข้าวสำเร็จราคาประหยัด</li>
+            <li><strong>ศูนย์รวมที่ 2 ร้านประจำในชุมชน (57.1%)</strong> ร้านลาบก้อย ร้านตามสั่ง 20 บาท และร้านก๋วยเตี๋ยวใกล้บ้าน รองรับวัยทำงานกรีดยาง/ทำนา และบ้านที่ดูแลผู้ป่วยติดเตียง</li>
+            <li><strong>เสียงสะท้อนจาก อสม. (C3, D09)</strong> <em>"กินเค็มเยอะเกือบทุกมื้อ กินจืดไม่อร่อย พ่อแม่สอนทำอาหารกันมาจนชิน งานบุญรวมคนยิ่งใส่รสดีและชูรสหนักมือ ต่อให้ร้านทำจืดเขาก็มาเติมเค็มต่อ"</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="eyebrow">SEASONING FREQUENCY DISTRIBUTION (n = 76 HOME-COOKING HOUSEHOLDS)</div>
+            <div style="font-size:17px;font-weight:700;color:var(--ink);">สัดส่วนความถี่การใช้เครื่องปรุงรส 8 ชนิดในครัวเรือนทำอาหารเอง</div>
+          </div>
+          <div class="filter-group">
+            <button class="chip active" id="sort-daily" type="button" onclick="renderSeasonings('daily')">เรียงตามการใช้ทุกวัน</button>
+            <button class="chip" id="sort-wk" type="button" onclick="renderSeasonings('wk')">เรียงตามครั้ง/สัปดาห์</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-bottom:14px;">
+          <span><span style="display:inline-block;width:11px;height:11px;background:var(--muji);border-radius:2px;margin-right:5px;"></span>≥ 3 ครั้ง/วัน (ทุกมื้อ)</span>
+          <span><span style="display:inline-block;width:11px;height:11px;background:var(--terra);border-radius:2px;margin-right:5px;"></span>1–2 ครั้ง/วัน</span>
+          <span><span style="display:inline-block;width:11px;height:11px;background:var(--sand);border-radius:2px;margin-right:5px;"></span>1–6 ครั้ง/สัปดาห์</span>
+          <span><span style="display:inline-block;width:11px;height:11px;background:var(--track);border:1px solid var(--border-strong);border-radius:2px;margin-right:5px;"></span>ไม่ใช้เลย</span>
+        </div>
+        <div id="seasonings-chart"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 04: LIVE INTERACTIVE 50-DISH CHEM METER EXPLORER                -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-3">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">04 / KEY FINDINGS FROM DESCRIPTIVE STUDY (PART 3) · LIVE DATA EXPLORER</div>
+          <h2 class="sec-title">สำรวจค่าความเค็มอาหารจริงทั้ง 50 เมนูจากเครื่อง CHEM METER (รหัส 12010021)</h2>
+          <p class="sec-sub">กรองข้อมูลตามแหล่งที่มา หมวดเมนู ระดับความเค็ม หรือค้นหาชื่อเมนูเพื่อคำนวณค่าสถิติตั้งต้น (Baseline KPI) แบบโต้ตอบทันที</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span style="font-size:12px;font-weight:700;color:var(--sub);">แหล่งที่มา</span>
+          <button class="chip active" data-src="ALL" type="button" onclick="setDishSrc('ALL')">ทั้งหมด (50)</button>
+          <button class="chip" data-src="ทำเอง" type="button" onclick="setDishSrc('ทำเอง')">ทำเองที่บ้าน (39)</button>
+          <button class="chip" data-src="ซื้อมา" type="button" onclick="setDishSrc('ซื้อมา')">ซื้อจากตลาด/ร้าน (11)</button>
+        </div>
+        <div class="filter-group">
+          <select id="sel-cat" class="select-muji" aria-label="หมวดเมนูอาหาร" onchange="updateDishExplorer()">
+            <option value="ALL">ทุกหมวดเมนูอาหาร (6 หมวด)</option>
+            <option value="แกงพื้นบ้าน/ต้ม/อ่อม">แกงพื้นบ้าน/ต้ม/อ่อม (30)</option>
+            <option value="ผัด/หมก/ของดอง">ผัด/หมก/ของดอง (6)</option>
+            <option value="ส้มตำ/ยำ/ลาบ">ส้มตำ/ยำ/ลาบ (5)</option>
+            <option value="น้ำพริก/ป่น/แจ่ว">น้ำพริก/ป่น/แจ่ว (5)</option>
+            <option value="แกงกะทิ">แกงกะทิ (2)</option>
+            <option value="ข้าวต้ม/โจ๊ก">ข้าวต้ม/โจ๊ก (2)</option>
+          </select>
+          <select id="sel-tier" class="select-muji" aria-label="ระดับความเค็ม" onchange="updateDishExplorer()">
+            <option value="ALL">ทุกระดับความเค็ม</option>
+            <option value="VHIGH">เค็มจัดชัดเจน (&gt; 1.20% NaCl)</option>
+            <option value="HIGH_ALL">เค็มมากรวม (&gt; 0.90% NaCl)</option>
+            <option value="LOW">เค็มน้อย (≤ 0.70% หน้ายิ้ม)</option>
+          </select>
+          <input id="inp-search" class="input-muji" type="search" placeholder="ค้นหาเมนู เช่น แกงปลา, ส้มตำ, แจ่ว..." oninput="updateDishExplorer()" />
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="card paper">
+          <div class="kpi-tag">FILTERED MENUS</div>
+          <div class="kpi-val slate" id="ex-n">50 เมนู</div>
+          <p class="kpi-desc" id="ex-range">ช่วงค่าที่วัดได้ 0.30% – 2.50% NaCl</p>
+        </div>
+        <div class="card tint-red">
+          <div class="kpi-tag">MEDIAN [IQR]</div>
+          <div class="kpi-val red" id="ex-med">1.34%</div>
+          <p class="kpi-desc" id="ex-iqr">IQR 0.95% – 1.65% NaCl</p>
+        </div>
+        <div class="card paper">
+          <div class="kpi-tag">MEAN ± SD</div>
+          <div class="kpi-val" id="ex-mean">1.30 ± 0.51%</div>
+          <p class="kpi-desc" id="ex-mg">เทียบเท่าโซเดียม ~512 มก./100 มล.</p>
+        </div>
+        <div class="card tint-red">
+          <div class="kpi-tag">HIGH SALINITY (&gt; 0.90%)</div>
+          <div class="kpi-val red" id="ex-hi">76.0%</div>
+          <p class="kpi-desc" id="ex-vhi">เค็มจัด &gt; 1.20% จำนวน 28/50 เมนู (56.0%)</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <div class="eyebrow">CATEGORY DOT-STRIP &amp; MEAN SALINITY</div>
+          <div class="card-title">การกระจายตัวของค่า % NaCl จำแนกตามหมวดอาหาร</div>
+          <div id="cat-svg-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">SALINITY TIER BREAKDOWN (CODE 12010021)</div>
+          <div class="card-title">สัดส่วนเมนูตามเกณฑ์คัดกรองบัญชีนวัตกรรมไทย</div>
+          <div id="tier-bars-wrap" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="eyebrow">VALIDATED FIELD RECORDS (CLICK HEADER TO SORT)</div>
+          <span id="table-count-lbl" style="font-size:12px;color:var(--muted);">แสดง 50 รายการ</span>
+        </div>
+        <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+          <table class="muji-table">
+            <thead>
+              <tr>
+                <th onclick="sortDishes('hh')">รหัสบ้าน ↕</th>
+                <th onclick="sortDishes('menu')">ชื่อเมนูอาหาร ↕</th>
+                <th onclick="sortDishes('cat')">หมวดอาหาร ↕</th>
+                <th onclick="sortDishes('src')">ที่มา ↕</th>
+                <th onclick="sortDishes('sal')">% NaCl ↕</th>
+                <th onclick="sortDishes('na')">โซเดียม (มก./100มล.) ↕</th>
+                <th>เกณฑ์คัดกรอง</th>
+              </tr>
+            </thead>
+            <tbody id="dish-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 05: INFERENTIAL ANALYTICS (OLS+HC3, CLINICAL, AGE & SIMULATOR)  -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-4">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">05 / KEY FINDINGS FROM ANALYTICS &amp; INFERENTIAL STATISTICS</div>
+          <h2 class="sec-title">ผลการวิเคราะห์เชิงอนุมาน (OLS + HC3) ช่องว่างระยะโรคเรื้อรัง และจำลองผลลดเค็ม</h2>
+          <p class="sec-sub">พิสูจน์กลไกการปรุงซ้ำซ้อนด้วยผงปรุงรส (+0.51% NaCl, p = 0.0096**) และช่องว่างในผู้ป่วยความดันสูง (67.2% ของผู้มีโรค) ที่ยังไม่ลดเครื่องปรุง</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <div class="eyebrow">MULTIVARIABLE OLS + HC3 ROBUST SE (n = 30 HOME-COOKING HOUSEHOLDS)</div>
+          <div class="card-title">Forest Plot สัมประสิทธิ์ความแตกต่างของความเค็ม (Adjusted β &amp; 95% CI)</div>
+          <svg viewBox="0 0 620 330" style="width:100%;height:auto;display:block;" aria-label="OLS HC3 Forest Plot">
+            <rect x="297" y="24" width="110" height="248" fill="#f4f1ec" />
+            <text x="352" y="16" text-anchor="middle" font-size="10.5" fill="#8a847c">กรอบ ±0.30% ของเครื่องวัด</text>
+            <line x1="352" y1="22" x2="352" y2="274" stroke="#2c2a29" stroke-width="1.5" />
+
+            <text x="232" y="48" text-anchor="end" font-size="12" font-weight="700" fill="#2c2a29">ใช้ผงปรุงรส ≥1 ครั้ง/สัปดาห์</text>
+            <text x="232" y="63" text-anchor="end" font-size="10.5" fill="#5c5854">(คุมอายุ + โรคเรื้อรัง · R² = 0.30)</text>
+            <line x1="377" y1="52" x2="514" y2="52" stroke="#7f0019" stroke-width="3" />
+            <circle cx="445" cy="52" r="5.5" fill="#7f0019" />
+            <text x="522" y="56" font-size="11" font-weight="700" fill="#7f0019">+0.51% (p=0.0096**)</text>
+
+            <text x="232" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#2c2a29">ใช้ผงปรุงรส ≥1 ครั้ง/สัปดาห์</text>
+            <text x="232" y="111" text-anchor="end" font-size="10.5" fill="#5c5854">(คุมฐานเกลือ/น้ำปลา/ปลาร้า + อายุ + โรค)</text>
+            <line x1="367" y1="100" x2="517" y2="100" stroke="#b84a39" stroke-width="3" />
+            <circle cx="442" cy="100" r="5.5" fill="#b84a39" />
+            <text x="522" y="104" font-size="11" font-weight="700" fill="#b84a39">+0.49% (p=0.0202*)</text>
+
+            <text x="232" y="144" text-anchor="end" font-size="12" font-weight="700" fill="#2c2a29">ใช้ผงปรุงรส (ระดับเมนู n = 37)</text>
+            <text x="232" y="159" text-anchor="end" font-size="10.5" fill="#5c5854">(คุมหมวดอาหาร + อายุ + โรค · R² = 0.41)</text>
+            <line x1="349" y1="148" x2="493" y2="148" stroke="#a67c52" stroke-width="3" />
+            <circle cx="421" cy="148" r="5.5" fill="#a67c52" />
+            <text x="500" y="152" font-size="11" font-weight="600" fill="#a67c52">+0.38% (p=0.0579)</text>
+
+            <text x="232" y="192" text-anchor="end" font-size="12" font-weight="700" fill="#2c2a29">คะแนนความถี่เครื่องปรุงรวม 8 ชนิด</text>
+            <text x="232" y="207" text-anchor="end" font-size="10.5" fill="#5c5854">(ต่อ +10 คะแนนความถี่สะสม)</text>
+            <line x1="357" y1="196" x2="451" y2="196" stroke="#4a5d6e" stroke-width="3" />
+            <circle cx="404" cy="196" r="5.5" fill="#4a5d6e" />
+            <text x="458" y="200" font-size="11" font-weight="700" fill="#4a5d6e">+0.28% (p=0.0318*)</text>
+
+            <text x="232" y="240" text-anchor="end" font-size="12" font-weight="600" fill="#5c5854">มีโรคเรื้อรัง (เทียบไม่มีโรค)</text>
+            <line x1="242" y1="238" x2="402" y2="238" stroke="#8a847c" stroke-width="2.2" />
+            <circle cx="310" cy="238" r="4.5" fill="#8a847c" />
+            <text x="410" y="242" font-size="10.5" fill="#8a847c">-0.23% (p=0.355 NS)</text>
+
+            <line x1="240" y1="274" x2="540" y2="274" stroke="#2c2a29" stroke-width="1.5" />
+            <text x="260" y="292" text-anchor="middle" font-size="11" fill="#5c5854">-0.5%</text>
+            <text x="352" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#2c2a29">0.0%</text>
+            <text x="444" y="292" text-anchor="middle" font-size="11" fill="#5c5854">+0.5%</text>
+            <text x="535" y="292" text-anchor="middle" font-size="11" fill="#5c5854">+1.0%</text>
+            <text x="390" y="316" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c2a29">Adjusted β (% NaCl) และช่วงความเชื่อมั่น 95% CI (HC3)</text>
+          </svg>
+          <p style="font-size:12.5px;color:var(--sub);margin:6px 0 0;border-top:1px solid var(--border);padding-top:8px;">
+            <strong>หมายเหตุภาวะพหุสัมพันธ์</strong> เมื่อใส่เครื่องปรุงพร้อมกัน 10 ตัวแปรใน n = 30 บ้าน ตัวแปรพ่วงกันแน่น (ผงปรุงรส ↔ น้ำมันหอย rho = +0.534; ผงปรุงรส ↔ ผงชูรส rho = +0.514, p &lt; 0.0001) จึงต้องใช้ตัวแบบลดมิติจึงจะเห็นผลจริง
+          </p>
+        </div>
+
+        <div class="card paper">
+          <div class="eyebrow">INTERACTIVE WHAT-IF POT SALINITY SIMULATOR</div>
+          <div class="card-title">จำลองผลมาตรการปรับสูตรหม้อแกงในบ้านกุดหว้า หมู่ที่ 2</div>
+          <p style="font-size:13px;color:var(--sub);margin-top:0;">คลิกเลือกมาตรการด้านล่างเพื่อจำลองผลลัพธ์จากค่าสัมประสิทธิ์ที่พบจริงในหมู่บ้าน (ตั้งต้นจากบ้านที่ใช้ผงปรุงรสซ้ำซ้อน เฉลี่ย <strong>1.58% NaCl</strong> · ซดน้ำแกง 200 มล./มื้อ)</p>
+
+          <label class="toggle-card checked" id="lbl-sim1">
+            <input type="checkbox" id="chk-sim1" checked onchange="updateSimulator()" />
+            <div>
+              <div style="font-weight:700;color:var(--ink);font-size:13.8px;">1. งดเติมผงปรุงรสซ้ำบนฐานเกลือ-น้ำปลา-ปลาร้า (-0.51% NaCl)</div>
+              <div style="font-size:12.5px;color:var(--sub);">อิงผลสมการ OLS + HC3 (Adjusted β = +0.508%, p = 0.0096**) ยังคงรสมือปลาร้าและเกลือเดิม</div>
+            </div>
+          </label>
+          <label class="toggle-card" id="lbl-sim2">
+            <input type="checkbox" id="chk-sim2" onchange="updateSimulator()" />
+            <div>
+              <div style="font-weight:700;color:var(--ink);font-size:13.8px;">2. ขยายการโค้ชลดความถี่เครื่องปรุงแบบคลินิกโรคไต (-0.24% NaCl)</div>
+              <div style="font-size:12.5px;color:var(--sub);">อิงผลผู้ป่วยโรคไตในหมู่ที่ 2 ที่ลดความถี่เครื่องปรุงลง 55% (จาก 63.9 เหลือ 28.4 ครั้ง/สัปดาห์, p = 0.0075**)</div>
+            </div>
+          </label>
+          <label class="toggle-card" id="lbl-sim3">
+            <input type="checkbox" id="chk-sim3" onchange="updateSimulator()" />
+            <div>
+              <div style="font-weight:700;color:var(--ink);font-size:13.8px;">3. ตักแต่เนื้อ ลดการซดน้ำแกงลงครึ่งหนึ่ง (จาก 200 เหลือ 100 มล.)</div>
+              <div style="font-size:12.5px;color:var(--sub);">ลดปริมาณโซเดียมที่เข้าสู่ร่างกายจริงต่อมื้อลงครึ่งหนึ่งแม้ความเข้มข้นน้ำแกงเท่าเดิม</div>
+            </div>
+          </label>
+
+          <div class="grid-2" style="margin-top:14px;gap:12px;">
+            <div class="card" style="padding:14px;">
+              <div class="kpi-tag">ความเข้มข้นหม้อแกงจำลอง</div>
+              <div class="kpi-val red" id="sim-sal" style="font-size:26px;">1.07% NaCl</div>
+              <p class="kpi-desc" id="sim-tier-txt">ลดลงจาก 1.58% เข้าใกล้เกณฑ์เฝ้าระวัง 0.90%</p>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div class="kpi-tag">โซเดียมที่ได้รับจากน้ำแกง/มื้อ</div>
+              <div class="kpi-val sage" id="sim-na" style="font-size:26px;">841 มก.</div>
+              <p class="kpi-desc" id="sim-who-txt">คิดเป็น 42% ของโควตาทั้งวัน (&lt; 2,000 มก.)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">CLINICAL STAGE PARADOX (n = 76 HOME COOKS)</div>
+          <div class="card-title">เปรียบเทียบความถี่เครื่องปรุงตามระยะโรคเรื้อรัง (ยืนยันผล NHES VII)</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>ไม่มีโรคประจำตัว (n = 19 บ้าน)</span><strong>63.9 ครั้ง/สัปดาห์</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--slate);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>เบาหวาน/ไขมัน ไม่มีความดันหรือโรคไต (n = 18 บ้าน)</span><strong>60.7 ครั้ง/สัปดาห์</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:83.5%;background:var(--kraft);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span style="color:var(--muji);font-weight:700;">ความดันโลหิตสูง ยังไม่เป็นโรคไต (n = 34 บ้าน · p = 0.941 vs ไม่มีโรค)</span><strong style="color:var(--muji);">63.9 ครั้ง/สัปดาห์</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--muji);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span style="color:var(--sage);font-weight:700;">โรคไตเรื้อรัง CKD (n = 5 บ้าน · ลดลง -55%, Mann–Whitney p = 0.0075**)</span><strong style="color:var(--sage);">28.4 ครั้ง/สัปดาห์</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:39%;background:var(--sage);"></div></div>
+          </div>
+          <p style="font-size:12.8px;color:var(--sub);margin:10px 0 0;">ผู้ป่วยโรคไตงดปลาร้าเป็น 0 (p = 0.0006***) และงดผงปรุงรสเป็น 0 (p = 0.0329*) พิสูจน์ว่าคนในหมู่บ้านปรับลิ้นได้จริง แต่ผู้ป่วยความดันสูง (67.2% ของผู้มีโรคประจำตัว) ยังไม่ได้รับการโค้ชเข้มข้นแบบเดียวกัน</p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow" style="color:var(--kraft);">GENERATIONAL &amp; WORKFORCE DIVIDE (N = 90)</div>
+          <div class="card-title">ความแตกต่างตามช่วงวัย แหล่งซื้ออาหารและสารชูรสยุคใหม่</div>
+          <div class="table-wrap">
+            <table class="muji-table">
+              <thead>
+                <tr>
+                  <th>กลุ่มอายุ</th>
+                  <th>ซื้ออาหารเป็นหลัก</th>
+                  <th>เกลือ+น้ำปลา+ปลาร้า</th>
+                  <th>ผงชูรส+ผงปรุงรส</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>&lt; 50 ปี</strong> (n = 17)</td><td style="color:var(--muji);font-weight:700;">35.3%</td><td>29.4 ครั้ง/สัปดาห์</td><td style="color:var(--muji);font-weight:700;">22.7 ครั้ง/สัปดาห์</td></tr>
+                <tr><td><strong>50–59 ปี</strong> (n = 22)</td><td style="color:var(--terra);font-weight:600;">18.2%</td><td>42.1 ครั้ง/สัปดาห์</td><td style="color:var(--muji);font-weight:700;">20.4 ครั้ง/สัปดาห์</td></tr>
+                <tr><td><strong>60–69 ปี</strong> (n = 26)</td><td>7.7%</td><td>39.7 ครั้ง/สัปดาห์</td><td>8.2 ครั้ง/สัปดาห์</td></tr>
+                <tr><td><strong>≥ 70 ปี</strong> (n = 25)</td><td>8.0%</td><td>34.1 ครั้ง/สัปดาห์</td><td>9.9 ครั้ง/สัปดาห์</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.8px;color:var(--sub);margin:10px 0 0;">วัย &lt; 60 ปี พึ่งพาอาหารซื้อสูงกว่าผู้สูงอายุ 4 เท่า (25.6% vs 7.8%, <strong>OR = 4.05, Fisher p = 0.0373*</strong>) และใช้สารชูรสยุคใหม่สูงกว่าอย่างมีนัยสำคัญ (<strong>Spearman rho = -0.442, p = 0.0001***</strong>) บนฐานเกลือ-ปลาร้าที่สูงคงที่ทุกวัย (p = 0.80)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 06: SUMMARY (DISCUSSION, KNOWLEDGE, POLICY/PRACTICE, LIMITS)    -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-5">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">06 / EXECUTIVE SUMMARY &amp; IMPLICATIONS</div>
+          <h2 class="sec-title">สรุปผลการศึกษา อภิปรายผล คุณค่าต่อองค์ความรู้ ข้อเสนอแนะ และข้อจำกัด</h2>
+          <p class="sec-sub">สังเคราะห์ครบทั้ง 4 ส่วนสำคัญพร้อมรายการเอกสารอ้างอิงปฐมภูมิ APA 7th ครบ 17 รายการ</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <div class="card-spine"></div>
+          <div class="eyebrow">1. DISCUSSION (อภิปรายผลการศึกษา)</div>
+          <div class="card-title">เชื่อมผลสถิติเข้ากับความชินลิ้นและเงื่อนไขชีวิตจริง</div>
+          <ul class="clean-list">
+            <li><strong>ทำกินเองเพื่อเลี่ยงชูรสร้านแต่หม้อบ้านเค็ม 82.1%</strong> แม้บ้านทำเอง 25.0% ตั้งใจเลี่ยงผงชูรสร้านค้า แต่ความชินลิ้นรสนัวทำให้เติมผงปรุงรสซ้ำบนฐานเกลือ-น้ำปลา-ปลาร้า ดันความเค็มพุ่งจาก 1.07% เป็น 1.58% (+0.51% NaCl, p = 0.0096) สอดคล้องกับ <a href="https://doi.org/10.1017/S002966512510133X" target="_blank" rel="noopener">Petchoo et al. (2025)</a></li>
+            <li><strong>คนอีสานปรับลิ้นได้จริงแต่ระบบเริ่มช้าเกินไป</strong> ผู้ป่วยโรคไต (7.8% ของกลุ่มมีโรค) ลดเครื่องปรุงลง 55% (p = 0.0075) แต่กลุ่มความดันสูง (67.2% ของกลุ่มมีโรค หรือ 47.8% ของหมู่บ้าน) ยังใช้เครื่องปรุงเท่าคนปกติ (p = 0.941) ยืนยันผล <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn et al. (2026)</a></li>
+            <li><strong>อาหารซื้อคือความจำเป็นของวัยทำงาน</strong> วัย &lt; 60 ปีซื้ออาหารสูงกว่า 4 เท่า (p = 0.0373) และเมนูซื้อกว่าครึ่ง (54.5%) ยังเกิน 0.90% ขณะร้านเล็กมีซอสลดเค็ม &lt; 10%</li>
+          </ul>
+        </div>
+
+        <div class="card paper">
+          <div class="card-spine slate"></div>
+          <div class="eyebrow" style="color:var(--slate);">2. IMPLICATIONS FOR BODY OF KNOWLEDGE (ประโยชน์ต่อองค์ความรู้)</div>
+          <div class="card-title">ต้นแบบวิธีวิทยาการสำรวจอาหารชุมชนระดับหมู่บ้าน</div>
+          <ul class="clean-list">
+            <li><strong>พิสูจน์ความจำเป็นของการแยกชั้นแหล่งอาหาร</strong> การแยกเมนูทำเองออกจากเมนูซื้อขจัดสัญญาณรบกวนของรสมือร้านค้า ทำให้ความสัมพันธ์ของผงปรุงรสชัดเจนขึ้นจาก p = 0.0535 เป็น p = 0.0087**</li>
+            <li><strong>การลดมิติตัวแปรเครื่องปรุงพ่วงกันในครัวอีสาน</strong> ชี้ให้เห็นว่าในตัวอย่างหมู่บ้าน (n = 30) เครื่องปรุงจับคู่กันแน่น (rho = 0.51–0.53) ตัวแบบดัชนีสะสม (p = 0.0318) และตัวชี้วัดปรุงซ้ำซ้อนจึงเที่ยงตรงกว่าการใส่ 10 ตัวแปรพร้อมกัน</li>
+            <li><strong>มาตรฐานคัดกรองข้อมูลสนาม CHEM METER</strong> วางแนวทางดักรหัส 99.00 ค่าฉลากนมทางการแพทย์หน่วย มก. (92.64) และการใช้เกลือโพแทสเซียม (KCl) ในผู้ป่วยโรคไต</li>
+          </ul>
+        </div>
+
+        <div class="card tint-sage">
+          <div class="card-spine sage"></div>
+          <div class="eyebrow" style="color:var(--sage);">3. IMPLICATIONS FOR POLICY &amp; PRACTICES (ข้อเสนอแนะ)</div>
+          <div class="card-title">แผนปฏิบัติการคู่ขนานสำหรับ "ทีมไม้เลื้อย" และ กปท.</div>
+          <ul class="clean-list">
+            <li><strong>ขยับงานโค้ชสู่คลินิกความดันสูง (67.2% ของผู้มีโรค) ทันที</strong> ใช้ CHEM METER จุ่มวัดหม้อแกงจริงคู่การชิม (<a href="https://doi.org/10.1111/jch.14344" target="_blank" rel="noopener">Wiriyatanakorn et al., 2021</a>) พร้อมกฎจำง่าย <em>"ใส่เกลือหรือปลาร้าแล้ว งดเติมผงปรุงรสซ้ำ"</em> (ลดทันที ~0.50% NaCl)</li>
+            <li><strong>บรรจุ Baseline KPI ในแผนสุขภาพตำบล</strong> ใช้ค่ามัธยฐาน 1.34% NaCl และสัดส่วนเค็มมาก 76.0% เป็นตัวชี้วัดตั้งต้น และตั้งงบจัดซื้อเครื่องวัดรหัส 12010021 (<a href="https://innovation.bb.go.th/PDF/12010021.pdf" target="_blank" rel="noopener">สำนักงบประมาณ, 2569</a>)</li>
+            <li><strong>ใช้งบ กปท. หนุนตลาดเช้า-เย็นและร้านประจำ</strong> ชวนร้านหลักแยกถุงพริกน้ำปลา/ลดผงปรุงรสทีละน้อย (<a href="https://doi.org/10.1371/journal.pone.0311908" target="_blank" rel="noopener">Sonuch et al., 2024</a>) และอุดหนุนซอสลดโซเดียมพร้อมกำกับคำเตือนเลี่ยง KCl ในผู้ป่วยโรคไต</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-spine kraft"></div>
+          <div class="eyebrow" style="color:var(--kraft);">4. STUDY LIMITATIONS (ข้อจำกัดของการศึกษา)</div>
+          <div class="card-title">ความโปร่งใสต่อขอบเขตเครื่องมือและรูปแบบการวิจัย</div>
+          <ul class="clean-list">
+            <li><strong>รูปแบบภาคตัดขวางและเวลาเยี่ยมบ้านกลางวัน</strong> สรุปเหตุผลตามเวลาโดยตรงไม่ได้ มี 48/90 บ้านไม่มีอาหารเหลือช่วงสาย (แต่ไม่พบอคติระหว่างบ้านทำเองกับซื้อ p = 1.000) และยังไม่ได้เก็บฟอร์มแม่ค้า S7 ช่วงตลาดเย็น</li>
+            <li><strong>ขอบเขตทางฟิสิกส์ของ CHEM METER</strong> วัดการนำไฟฟ้าของเหลว (±0.3% NaCl) ไม่ใช่โซเดียมรวมทั้งวันที่กินจริง และถูกกวนได้จากเกลือ KCl มะนาวจัด หรือกะทิ</li>
+            <li><strong>ขนาดตัวอย่างย่อยและความถี่เครื่องปรุงย้อนหลัง</strong> สมการทำเองมี n = 30 บ้าน และวัดความถี่เป็นครั้ง/สัปดาห์ ยังไม่ได้ชั่งน้ำหนักช้อนตวงจริงต่อหม้อ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card paper">
+        <div class="eyebrow">PRIMARY ACADEMIC REFERENCES &amp; DATA PROVENANCE (APA 7TH EDITION)</div>
+        <div class="card-title">เอกสารอ้างอิงปฐมภูมิครบ 17 รายการ และชุดข้อมูลการวิจัย</div>
+        <div class="grid-2" style="font-size:12.5px;color:var(--sub);line-height:1.65;">
+          <div>
+            <p style="margin:0 0 6px;">• <a href="https://docs.google.com/spreadsheets/d/1Pz0AKE1WXL2X4oTM9EHo0F9y3yCX-5WddXVUGf4XGBA/edit?usp=sharing" target="_blank" rel="noopener">ชุดข้อมูลสำรวจภาคสนามบ้านกุดหว้า หมู่ที่ 2 (12 ธันวาคม 2569, N = 92)</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://www.ddc.moph.go.th/uploads/publish/1238320220301081354.pdf" target="_blank" rel="noopener">กมลทิพย์ วิจิตรสุนทรกุล. (2565). คู่มือการสำรวจปริมาณโซเดียมในอาหารด้วยเครื่องวัดความเค็ม. กรมควบคุมโรค.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://ddc.moph.go.th/brc/news.php?news=39354&deptcode=brc" target="_blank" rel="noopener">กรมควบคุมโรค. (2566). ยุทธศาสตร์การลดการบริโภคเกลือและโซเดียมในประเทศไทย พ.ศ. 2559–2568 (SALTS).</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://ddc.moph.go.th/dncd/journal_detail.php?publish=17525" target="_blank" rel="noopener">กองโรคไม่ติดต่อ กรมควบคุมโรค. (2567). รายงานผลการสำรวจปริมาณโซเดียมในอาหารด้วยเครื่องวัดความเค็ม ปี 2567.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://he02.tci-thaijo.org/index.php/Jolbcnm/article/view/163879" target="_blank" rel="noopener">พัศมัย เอกก้านตรง และคณะ. (2561). ปริมาณโซเดียมในอาหารยอดนิยมภาคตะวันออกเฉียงเหนือ. วารสารสุขภาพและการศึกษาพยาบาล, 24(2), 6–17.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://drive.google.com/file/d/1g05Z8ljz16rtCgzyaQyd5EtTkpYT0FJg/view?usp=sharing" target="_blank" rel="noopener">สัมฤทธิ์ ศรีธำรงสวัสดิ์ และคณะ. (2568). รายงานการทบทวนวรรณกรรมสถานการณ์และยุทธศาสตร์ลดเกลือและโซเดียม. รามาธิบดี.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://innovation.bb.go.th/PDF/12010021.pdf" target="_blank" rel="noopener">สำนักงบประมาณ. (2569). บัญชีนวัตกรรมไทย เครื่องวัดความเค็มในสารละลาย (เค็มมิเตอร์) รหัส 12010021.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://stat.bora.dopa.go.th/stat/statnew/statMONTH/statmonth/" target="_blank" rel="noopener">สำนักบริหารการทะเบียน กรมการปกครอง. (2569). สถิติประชากรทางการทะเบียนราษฎร อ.กุฉินารายณ์ จ.กาฬสินธุ์.</a></p>
+            <p style="margin:0;">• <a href="https://www.who.int/publications/i/item/9789241504836" target="_blank" rel="noopener">World Health Organization. (2012). Guideline: Sodium intake for adults and children.</a></p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1111/jch.14147" target="_blank" rel="noopener">Chailimpamontree, W., et al. (2021). Estimated dietary sodium intake in Thailand. J Clin Hypertens, 23(4), 744–754.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1017/S1368980007000146" target="_blank" rel="noopener">Charlton, K. E., et al. (2008). Short questionnaire to assess sodium intake. Public Health Nutr, 11(1), 83–94.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.48550/arXiv.2609.00065" target="_blank" rel="noopener">Kassis, T., et al. (2026). Scientific agent skills (arXiv:2609.00065).</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1080/00031305.2000.10474549" target="_blank" rel="noopener">Long, J. S., &amp; Ervin, L. H. (2000). Heteroscedasticity consistent standard errors (HC3). Am Stat, 54(3), 217–224.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1017/S002966512510133X" target="_blank" rel="noopener">Petchoo, J., et al. (2025). Sodium in traditional food among hypertensive adults. Proc Nutr Soc, 84(OCE4), E261.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.3390/nu18223803" target="_blank" rel="noopener">Prechaporn, W., et al. (2026). 24-Hour urinary sodium &amp; potassium in Thailand (NHES VII). Nutrients, 18(22), 3803.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1371/journal.pone.0311908" target="_blank" rel="noopener">Sonuch, P., et al. (2024). Community salt-reduction intervention cluster RCT. PLOS ONE, 19(11), e0311908.</a></p>
+            <p style="margin:0 0 6px;">• <a href="https://doi.org/10.1016/S0140-6736%2807%2961602-X" target="_blank" rel="noopener">von Elm, E., et al. (2007). STROBE statement for observational studies. The Lancet, 370(9596), 1453–1457.</a></p>
+            <p style="margin:0;">• <a href="https://doi.org/10.1111/jch.14344" target="_blank" rel="noopener">Wiriyatanakorn, S., et al. (2021). Self-monitoring of salt intake by salt meter (SMAL-SALT). J Clin Hypertens, 23(10), 1852–1861.</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 07: 15-SLIDE 4K HD PRESENTATION VIEWER & GOOGLE SLIDES DECK     -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="panel-6">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow">07 / ULTRA-HD 4K SLIDE DECK &amp; GOOGLE SLIDES COMPANION</div>
+          <h2 class="sec-title">ชุดสไลด์นำเสนอ 15 หน้า (Minimal MUJI #FFFFFF · 4K 3996×2250 PNG &amp; Google Slides)</h2>
+          <p class="sec-sub">เลือกหมายเลขสไลด์ด้านล่างเพื่อตรวจดูภาพสไลด์ความละเอียดสูง (300–600 DPI) หรือคลิกเปิดแก้ไขและนำเสนอบน Google Slides ได้ทันที</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิดใน Google Slides ↗</a>
+          <a class="btn-muji" href="./KudWa_SaltMeter_Final_Research_Presentation.pptx" download>ดาวน์โหลด .PPTX</a>
+          <a class="btn-muji" id="btn-dl-png" href="./slides/slide-01.png" target="_blank" rel="noopener">เปิดไฟล์ PNG 4K หน้านี้ ↗</a>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="justify-content:space-between;">
+        <div class="filter-group" id="slide-pills"></div>
+        <div class="filter-group">
+          <button type="button" class="btn-muji" onclick="setSlideViewer(currSlide - 1)">← สไลด์ก่อนหน้า</button>
+          <span id="slide-counter-lbl" style="font-size:12.5px;font-weight:700;color:var(--muji);padding:0 6px;">Slide 01 / 15</span>
+          <button type="button" class="btn-muji" onclick="setSlideViewer(currSlide + 1)">สไลด์ถัดไป →</button>
+        </div>
+      </div>
+
+      <div class="slide-stage">
+        <div id="slide-caption-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:0 4px;text-align:left;">
+          <strong id="slide-title-lbl" style="font-size:14.5px;color:var(--ink);">01 · ปกและสรุปตัวชี้วัดหลัก (Executive Cover &amp; KPI Dashboard)</strong>
+          <span style="font-size:12px;color:var(--muted);">ความละเอียดภาพสไลด์ 3996 × 2250 px (4K) · ภาพประกอบ 4800 × 2280 px (5K 600 DPI)</span>
+        </div>
+        <img id="slide-hd-img" src="./slides/slide-01.png" alt="Minimal MUJI Research Presentation Slide" onerror="handleSlideImgFallback(this)" />
+        <div id="slide-fallback-box" style="display:none;padding:36px 24px;background:#ffffff;border:1px solid var(--border);border-radius:6px;">
+          <div class="eyebrow" style="margin-bottom:6px;">CLOUD &amp; GITHUB PAGES HIGH-DEF SLIDE DECK</div>
+          <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;" id="fb-slide-title">ชุดสไลด์นำเสนอ 15 หน้า พร้อมใช้งานบน Google Slides และ GitHub Pages</div>
+          <p style="font-size:13.5px;color:var(--sub);max-width:640px;margin:0 auto 16px;">ท่านกำลังเปิดไฟล์ HTML แบบเดี่ยวในหน้าต่างตัวอย่าง หากต้องการดูภาพสไลด์ 4K PNG ครบทั้ง 15 หน้าหรือนำเสนอแบบเต็มจอ สามารถเปิดผ่าน Google Slides หรือเว็บไซต์ GitHub Pages ได้โดยตรง</p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <a class="btn-muji primary" href="https://docs.google.com/presentation/d/1KeVa1v-IUQ-jPOK7-8QTlHtnFLQu-WAqz_5YxJkTYoM/edit" target="_blank" rel="noopener">เปิด Google Slides (15 หน้า) ↗</a>
+            <a class="btn-muji" href="https://smartwoo.github.io/kudwa-moo2-salt-dashboard/" target="_blank" rel="noopener">เปิดแดชบอร์ด + สไลด์ 4K บน GitHub Pages ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ภาควิชาเวชศาสตร์ชุมชน คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล · กลุ่มนักศึกษาแพทย์กุฉินารายณ์ ปีการศึกษา 2569</span>
+    <span>Minimal MUJI Edition (#FFFFFF) · ใช้ปุ่มลูกศรซ้าย/ขวา (← / →) เพื่อเลื่อนแท็บได้ทันที</span>
+  </footer>
+
+  <script>
+    const MENUS = [{"hh":"F01","age":25,"htn":false,"ckd":false,"chronic":false,"menu":"แกงอ่อมเนื้อ","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.55,"na":216,"sp":null},{"hh":"H01","age":67,"htn":true,"ckd":false,"chronic":true,"menu":"แกงอ่อมเนื้อวัว","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.58,"na":621,"sp":2},{"hh":"J01","age":77,"htn":false,"ckd":false,"chronic":true,"menu":"อ่อมบอน","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.95,"na":373,"sp":0},{"hh":"F02","age":81,"htn":true,"ckd":false,"chronic":true,"menu":"แกงปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.3,"na":511,"sp":0},{"hh":"C2","age":66,"htn":false,"ckd":false,"chronic":true,"menu":"ต้มปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.11,"na":436,"sp":0},{"hh":"i01","age":40,"htn":false,"ckd":false,"chronic":false,"menu":"แกงฟักทอง","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.15,"na":452,"sp":null},{"hh":"G02","age":63,"htn":false,"ckd":false,"chronic":false,"menu":"อ๋อมหอย","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.6,"na":629,"sp":0},{"hh":"G02","age":63,"htn":false,"ckd":false,"chronic":false,"menu":"ป่นปู","cat":"น้ำพริก/ป่น/แจ่ว","src":"ทำเอง","sal":1.2,"na":472,"sp":0},{"hh":"G02","age":63,"htn":false,"ckd":false,"chronic":false,"menu":"ลาบไก่","cat":"ส้มตำ/ยำ/ลาบ","src":"ซื้อมา","sal":1.15,"na":452,"sp":0},{"hh":"B03","age":55,"htn":false,"ckd":false,"chronic":true,"menu":"ต้มกระดูกไก่","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ซื้อมา","sal":0.87,"na":342,"sp":null},{"hh":"F03","age":63,"htn":false,"ckd":false,"chronic":true,"menu":"แกงบวบ","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.3,"na":118,"sp":0},{"hh":"E03","age":71,"htn":true,"ckd":false,"chronic":true,"menu":"แกงกบใส่มะบวบ","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.45,"na":177,"sp":0},{"hh":"D2","age":58,"htn":false,"ckd":false,"chronic":false,"menu":"ผัดบร็อกโคลี","cat":"ผัด/หมก/ของดอง","src":"ซื้อมา","sal":0.84,"na":330,"sp":5},{"hh":"94","age":49,"htn":true,"ckd":false,"chronic":true,"menu":"แจ่วมะกอก","cat":"น้ำพริก/ป่น/แจ่ว","src":"ทำเอง","sal":0.46,"na":181,"sp":0},{"hh":"D03","age":40,"htn":false,"ckd":false,"chronic":true,"menu":"ต้มจืด","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.83,"na":326,"sp":5},{"hh":"D03","age":40,"htn":false,"ckd":false,"chronic":true,"menu":"ผัดไข่ใส่แตง","cat":"ผัด/หมก/ของดอง","src":"ทำเอง","sal":1.05,"na":413,"sp":5},{"hh":"C4","age":63,"htn":false,"ckd":false,"chronic":true,"menu":"ต้มปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.33,"na":523,"sp":0},{"hh":"HH-44","age":72,"htn":true,"ckd":true,"chronic":true,"menu":"แกงเขียดใส่ปู","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.35,"na":531,"sp":0},{"hh":"H04","age":57,"htn":false,"ckd":false,"chronic":false,"menu":"ต้มปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.44,"na":566,"sp":4},{"hh":"F05","age":61,"htn":false,"ckd":false,"chronic":false,"menu":"แก่งอ่อมกระแต","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.6,"na":236,"sp":0},{"hh":"A3","age":60,"htn":false,"ckd":false,"chronic":true,"menu":"แกงปลาใส่ผัก","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.48,"na":582,"sp":0},{"hh":"i04","age":74,"htn":true,"ckd":true,"chronic":true,"menu":"แกงกบใส่บวบ","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.18,"na":464,"sp":0},{"hh":"B07","age":86,"htn":false,"ckd":false,"chronic":true,"menu":"ข้าวต้ม","cat":"ข้าวต้ม/โจ๊ก","src":"ทำเอง","sal":0.6,"na":236,"sp":0},{"hh":"G08","age":60,"htn":true,"ckd":false,"chronic":true,"menu":"แกงปูนา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.15,"na":452,"sp":0},{"hh":"G08","age":60,"htn":true,"ckd":false,"chronic":true,"menu":"ผัดหอย","cat":"ผัด/หมก/ของดอง","src":"ทำเอง","sal":1.97,"na":774,"sp":0},{"hh":"H05","age":45,"htn":false,"ckd":false,"chronic":false,"menu":"ต้มเล้ง","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ซื้อมา","sal":1.87,"na":735,"sp":null},{"hh":"D04","age":75,"htn":true,"ckd":false,"chronic":true,"menu":"ผักกุ่ยช่ายกับต้นหอมดองต้มกับข้าว","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.94,"na":762,"sp":1},{"hh":"D04","age":75,"htn":true,"ckd":false,"chronic":true,"menu":"ส้มผักเสี้ยน","cat":"ผัด/หมก/ของดอง","src":"ทำเอง","sal":1.83,"na":719,"sp":1},{"hh":"J05","age":69,"htn":true,"ckd":false,"chronic":true,"menu":"แกงผักใส่ปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.87,"na":735,"sp":1},{"hh":"J05","age":69,"htn":true,"ckd":false,"chronic":true,"menu":"ป่นปลาช่อน","cat":"น้ำพริก/ป่น/แจ่ว","src":"ทำเอง","sal":1.07,"na":421,"sp":1},{"hh":"C7","age":69,"htn":true,"ckd":false,"chronic":true,"menu":"แกงหอยหน่อไม้ดอง","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ซื้อมา","sal":1.21,"na":476,"sp":0},{"hh":"A4","age":35,"htn":false,"ckd":false,"chronic":false,"menu":"ตำแตง","cat":"ส้มตำ/ยำ/ลาบ","src":"ทำเอง","sal":2.5,"na":982,"sp":3},{"hh":"A4","age":35,"htn":false,"ckd":false,"chronic":false,"menu":"แจ่วภูไท","cat":"น้ำพริก/ป่น/แจ่ว","src":"ทำเอง","sal":2.44,"na":959,"sp":3},{"hh":"i05","age":61,"htn":true,"ckd":false,"chronic":true,"menu":"แกงฟักทองใส่ปลาหมอใส่เกลือและปลาร้า","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":0.95,"na":373,"sp":1},{"hh":"D05","age":58,"htn":true,"ckd":false,"chronic":true,"menu":"ข้าวต้ม","cat":"ข้าวต้ม/โจ๊ก","src":"ซื้อมา","sal":0.7,"na":275,"sp":null},{"hh":"H06","age":64,"htn":true,"ckd":false,"chronic":true,"menu":"แกงคั่วหมูใส่ผัก","cat":"แกงกะทิ","src":"ซื้อมา","sal":1.41,"na":554,"sp":4},{"hh":"H06","age":64,"htn":true,"ckd":false,"chronic":true,"menu":"แกงกะทิไก่","cat":"แกงกะทิ","src":"ซื้อมา","sal":1.34,"na":527,"sp":4},{"hh":"C8","age":55,"htn":false,"ckd":false,"chronic":true,"menu":"แกงผักใส่ไก่","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.4,"na":550,"sp":1},{"hh":"J06","age":86,"htn":true,"ckd":false,"chronic":true,"menu":"แกงฟักใส่ไก่","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ซื้อมา","sal":0.57,"na":224,"sp":null},{"hh":"G09","age":69,"htn":false,"ckd":false,"chronic":true,"menu":"แกงปลา","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.96,"na":770,"sp":0},{"hh":"C9","age":87,"htn":true,"ckd":false,"chronic":true,"menu":"หมกปลา","cat":"ผัด/หมก/ของดอง","src":"ทำเอง","sal":1.9,"na":747,"sp":1},{"hh":"H07","age":64,"htn":true,"ckd":false,"chronic":true,"menu":"แกงอ่อม","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.66,"na":652,"sp":3},{"hh":"J07","age":33,"htn":false,"ckd":false,"chronic":true,"menu":"ป่นปลา","cat":"น้ำพริก/ป่น/แจ่ว","src":"ทำเอง","sal":1.46,"na":574,"sp":5},{"hh":"J07","age":33,"htn":false,"ckd":false,"chronic":true,"menu":"หมกปลา","cat":"ผัด/หมก/ของดอง","src":"ซื้อมา","sal":0.78,"na":307,"sp":5},{"hh":"i07","age":72,"htn":true,"ckd":false,"chronic":true,"menu":"แกงขนุน","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.37,"na":538,"sp":2},{"hh":"H08","age":43,"htn":false,"ckd":false,"chronic":false,"menu":"ส้มตำ","cat":"ส้มตำ/ยำ/ลาบ","src":"ทำเอง","sal":1.83,"na":719,"sp":1},{"hh":"J08","age":62,"htn":false,"ckd":false,"chronic":false,"menu":"แกงปลีกล้วยใบชะพลูใส่หมู","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.82,"na":715,"sp":3},{"hh":"J08","age":62,"htn":false,"ckd":false,"chronic":false,"menu":"แกงยอดฟักทอง","cat":"แกงพื้นบ้าน/ต้ม/อ่อม","src":"ทำเอง","sal":1.59,"na":625,"sp":3},{"hh":"H09","age":49,"htn":false,"ckd":false,"chronic":false,"menu":"ยำรวมมิตร","cat":"ส้มตำ/ยำ/ลาบ","src":"ซื้อมา","sal":1.53,"na":601,"sp":1},{"hh":"J09","age":40,"htn":false,"ckd":false,"chronic":true,"menu":"ส้มตำ","cat":"ส้มตำ/ยำ/ลาบ","src":"ทำเอง","sal":1.7,"na":668,"sp":5}];
+
+    // Dichotomous Key -> Zoom-In inside n = 64 households with chronic disease
+    const ZOOM_DISEASES_MAIN = [
+      { lbl: "ความดันโลหิตสูง (HTN)", cnt: 43, pct64: 67.2, pct90: 47.8, col: "var(--muji)", hi: true },
+      { lbl: "ไขมันในเลือดผิดปกติ (DLP)", cnt: 36, pct64: 56.3, pct90: 40.0, col: "var(--slate)", hi: false },
+      { lbl: "เบาหวาน (DM)", cnt: 29, pct64: 45.3, pct90: 32.2, col: "var(--kraft)", hi: false },
+      { lbl: "ข้อเสื่อม / กระดูกทับเส้น / เกาต์", cnt: 10, pct64: 15.6, pct90: 11.1, col: "var(--terra)", hi: false },
+      { lbl: "โรคหัวใจ / หลอดเลือดสมอง", cnt: 6, pct64: 9.4, pct90: 6.7, col: "var(--slate)", hi: false },
+      { lbl: "โรคไตเรื้อรัง / โรคไต (CKD)", cnt: 5, pct64: 7.8, pct90: 5.6, col: "var(--muji)", hi: true },
+      { lbl: "โรคอื่นๆ รวม (ไทรอยด์, ภูมิแพ้, BPH ฯลฯ)", cnt: 16, pct64: 25.0, pct90: 17.8, col: "var(--muted)", hi: false, isGroup: true }
+    ];
+
+    const ZOOM_DISEASES_MINOR = [
+      { lbl: "↳ โรคไทรอยด์", cnt: 4, pct64: 6.3, pct90: 4.4, col: "var(--muted)", hi: false },
+      { lbl: "↳ ภูมิแพ้ / หอบหืด", cnt: 3, pct64: 4.7, pct90: 3.3, col: "var(--muted)", hi: false },
+      { lbl: "↳ ต่อมลูกหมากโต (BPH)", cnt: 3, pct64: 4.7, pct90: 3.3, col: "var(--muted)", hi: false },
+      { lbl: "↳ โรคกระเพาะอาหาร", cnt: 2, pct64: 3.1, pct90: 2.2, col: "var(--muted)", hi: false },
+      { lbl: "↳ อื่นๆ (ธาลัสซีเมีย/พาร์กินสัน/จิตเวช/ต้อเนื้อ/มะเร็งหายแล้ว)", cnt: 5, pct64: 7.8, pct90: 5.6, col: "var(--muted)", hi: false }
+    ];
+
+    const SLIDE_TITLES = [
+      "01 · ปกและสรุปตัวชี้วัดหลัก (Executive Cover & KPI Dashboard)",
+      "02 · ที่มาและความสำคัญของการศึกษา (Importance, Novelty, Timeliness & Implication)",
+      "03 · คำถามวิจัย 3 แกนเชื่อมโยง (Research Questions)",
+      "04 · วัตถุประสงค์การศึกษาและผลลัพธ์ส่งมอบ (Research Objectives)",
+      "05 · กรอบแนวคิด 3 การสำรวจ & ระบาดวิทยาแยกชั้นแหล่งอาหาร (Conceptual Framework)",
+      "06 · ระเบียบวิธีวิจัยและการคัดกรองคุณภาพข้อมูล STROBE (Methodology & Data QC)",
+      "07 · ผลพรรณนา 1/3 การจำแนกโรคแบบ Dichotomous Key & โครงข่ายอาหาร (N = 90)",
+      "08 · ผลพรรณนา 2/3 ความถี่เครื่องปรุงรส 8 ชนิดในครัวบ้าน (n = 76)",
+      "09 · ผลพรรณนา 3/3 ค่าตั้งต้นความเค็มอาหารจาก CHEM METER (n = 50 เมนู)",
+      "10 · สถิติอนุมาน 1/2 เปรียบเทียบแหล่งอาหาร & สมการถดถอย OLS + HC3",
+      "11 · สถิติอนุมาน 2/2 ช่องว่างระยะโรคเรื้อรัง (CKD vs HTN) & ความต่างตามช่วงวัย",
+      "12 · สรุป 1/4 อภิปรายผลการศึกษา (Discussion)",
+      "13 · สรุป 2/4 ประโยชน์ต่อองค์ความรู้ (Implications for Body of Knowledge)",
+      "14 · สรุป 3/4 ข้อเสนอแนะเชิงนโยบายและปฏิบัติการ (Policy & Practices)",
+      "15 · สรุป 4/4 ข้อจำกัดของการศึกษาและแหล่งอ้างอิงปฐมภูมิ (Limitations & References)"
+    ];
+
+    const SEASONINGS = [
+      { name: "เกลือแกง", role: "ฐานเค็มหลัก", p3d: 47.4, p12d: 26.3, pwk: 18.4, pnv: 7.9, daily: 73.7, wk: 13.0, hl: false },
+      { name: "น้ำปลา", role: "ฐานเค็มหลัก", p3d: 40.8, p12d: 28.9, pwk: 17.1, pnv: 13.2, daily: 69.7, wk: 12.2, hl: false },
+      { name: "ปลาร้า", role: "ฐานหมักพื้นถิ่น", p3d: 44.7, p12d: 19.7, pwk: 17.1, pnv: 18.4, daily: 64.5, wk: 11.9, hl: false },
+      { name: "ผงชูรส (MSG)", role: "สารชูรส", p3d: 31.6, p12d: 18.4, pwk: 17.1, pnv: 32.9, daily: 50.0, wk: 8.9, hl: false },
+      { name: "ซีอิ๊วขาว", role: "ซอสปรุง/ผัด", p3d: 21.1, p12d: 18.4, pwk: 28.9, pnv: 31.6, daily: 39.5, wk: 6.9, hl: false },
+      { name: "ผงปรุงรส (รสดี/คนอร์)", role: "ตัวเร่งความเค็มซ้ำซ้อน (+0.51% NaCl, p=0.0096**)", p3d: 15.8, p12d: 7.9, pwk: 26.3, pnv: 50.0, daily: 23.7, wk: 4.8, hl: true },
+      { name: "ซอสปรุงรสฝาเขียว", role: "ซอสผัด", p3d: 1.3, p12d: 7.9, pwk: 9.2, pnv: 81.6, daily: 9.2, wk: 1.5, hl: false },
+      { name: "น้ำมันหอย", role: "ซอสผัด", p3d: 0.0, p12d: 6.6, pwk: 43.4, pnv: 50.0, daily: 6.6, wk: 1.7, hl: false }
+    ];
+
+    const NODE_INFO = {
+      s1: {
+        tag: "SURVEY 01 · FOOD SOURCE & NETWORK",
+        title: "1. การสำรวจแหล่งอาหาร ความถี่เครื่องปรุง และโครงข่ายร้านค้า (N = 90 บ้าน)",
+        html: "<p style='margin-top:0'><strong>สิ่งที่เก็บข้อมูล</strong> สัดส่วนการทำอาหารเองเทียบกับการซื้อ เหตุผลเบื้องหลัง ความถี่การใช้เครื่องปรุงรส 8 ชนิดในรอบสัปดาห์ และรายชื่อตลาด/ร้านค้าที่พึ่งพาบ่อยที่สุด</p><p><strong>ผลลัพธ์หลัก</strong> ครัวเรือนทำเองเป็นหลัก 84.4% (76 บ้าน) ซื้อเป็นหลัก 15.6% (14 บ้าน) โดยวัย &lt; 60 ปีพึ่งพาอาหารซื้อสูงกว่าผู้สูงอายุ 4 เท่า (OR = 4.05, p = 0.0373*) และจุดซื้อกระจุกตัวที่ตลาดเช้า-เย็น (57.1%) และร้านประจำในชุมชน (57.1%)</p>"
+      },
+      s2: {
+        tag: "SURVEY 02 · OPEN-ENDED EXPLORATORY COMMUNITY SURVEY",
+        title: "2. การสำรวจบริบทชุมชนแบบเปิดกว้างโดยไม่จำกัดพารามิเตอร์ล่วงหน้า",
+        html: "<p style='margin-top:0'><strong>สิ่งที่เก็บข้อมูล</strong> สัมภาษณ์ อสม. (รหัส C3, D09) และคำตอบปลายเปิดของชาวบ้าน 90 ครัวเรือน เรื่องความคุ้นชินรสชาติ วัฒนธรรมอาหารภูไท งานบุญ และเศรษฐกิจครัวเรือน</p><p><strong>การเพิ่มความลึกของการวิเคราะห์</strong> เปิดเผยปรากฏการณ์สำคัญว่า 25.0% ของบ้านที่ทำกินเองตั้งใจทำเองเพื่อเลี่ยงผงชูรสร้านค้า แต่ความชินลิ้นรสนัวที่ส่งต่อข้ามรุ่นทำให้เติมเครื่องปรุงหลายชนิดซ้อนกันจนหม้อบ้านเค็มเกินเกณฑ์ถึง 82.1%</p>"
+      },
+      s3: {
+        tag: "SURVEY 03 · CHEM METER BASELINE (CODE 12010021)",
+        title: "3. การวัดค่าความเค็มตั้งต้นในอาหารจริงด้วยเครื่อง CHEM METER (n = 50 เมนูสะอาด)",
+        html: "<p style='margin-top:0'><strong>มาตรฐานการวัด</strong> ใช้เครื่องคัดกรองความเค็มบัญชีนวัตกรรมไทย รหัส 12010021 (ช่วง 0–2.0% NaCl, ความคลาดเคลื่อน ±0.3%) สอบเทียบ 0.9% NSS และสกัดน้ำกลั่นตามเนื้ออาหาร</p><p><strong>ผลลัพธ์หลัก</strong> ค่ามัธยฐานหมู่บ้านเท่ากับ <strong>1.34% NaCl</strong> (เฉลี่ย 1.30 ± 0.51%) โดยร้อยละ 76.0 ของเมนูทั้งหมดอยู่ในเกณฑ์เค็มมาก (&gt; 0.90% NaCl) พร้อมใช้เป็น Baseline KPI ของแผนสุขภาพตำบลกุดหว้า</p>"
+      },
+      conf: {
+        tag: "EP DAG · COVARIATES & CONFOUNDERS",
+        title: "ตัวแปรร่วมและตัวแปรกวน อายุ หมวดเมนู และการลดเค็มหลังทราบโรคเรื้อรัง",
+        html: "<p style='margin-top:0'><strong>การจำแนกโรคแบบ Dichotomous Key</strong> ใน 90 บ้าน มีโรคประจำตัว 71.1% (64 บ้าน) และไม่มีโรค 28.9% (26 บ้าน) เมื่อเจาะลึกในกลุ่มมีโรค 64 บ้าน พบผู้ป่วยโรคไต (7.8%, n = 5) ลดความถี่เครื่องปรุงลงถึง 55% (p = 0.0075**) ขณะผู้ป่วยความดันสูง (67.2% ของกลุ่มมีโรค) ยังใช้เครื่องปรุงเท่าคนปกติ (p = 0.941)</p><p>การควบคุมอายุ โรคเรื้อรัง และหมวดเมนูในสมการ OLS + HC3 จึงป้องกันไม่ให้อายุหรือการจำกัดอาหารหลังป่วยมาบดบังผลของเครื่องปรุง</p>"
+      },
+      exp: {
+        tag: "EP DAG · PRIMARY EXPOSURES",
+        title: "ตัวแปรต้นหลัก ความถี่การใช้เครื่องปรุงรส 8 ชนิด และดัชนีการปรุงซ้ำซ้อน",
+        html: "<p style='margin-top:0'><strong>โครงสร้างการใช้เครื่องปรุง</strong> ครัวหมู่ที่ 2 ยืนพื้นเกลือ (73.7% ทุกวัน) น้ำปลา (69.7%) และปลาร้า (64.5%) อยู่แล้วในทุกรุ่นอายุ</p><p><strong>ตัวขับเคลื่อนความเค็มส่วนเพิ่ม</strong> การเติมผงปรุงรสซ้อนทับลงไป (พบใน 50% ของบ้านทำเอง และสูงในผู้ปรุงอายุน้อย p = 0.0004***) เพิ่มความเค็มในหม้อบ้าน <strong>+0.51% NaCl (HC3 p = 0.0096**)</strong> สอดคล้องกับคะแนนความถี่สะสม 8 ชนิด (p = 0.0318*)</p>"
+      },
+      out: {
+        tag: "EP DAG · PRIMARY OUTCOME",
+        title: "ตัวแปรตามหลัก ระดับความเค็มส่วนของเหลว (% NaCl equivalent)",
+        html: "<p style='margin-top:0'><strong>เกณฑ์แปลผล</strong> เค็มน้อย ≤ 0.70% (16.0%), ปานกลาง 0.71–0.90% (8.0%), เค็มมาก 0.91–1.20% (20.0%) และเค็มจัดพ้นกรอบ ±0.3% ของเครื่อง (&gt; 1.20% NaCl) สูงถึง 56.0%</p><p>หมวดส้มตำ/ยำ/ลาบ มีค่าเฉลี่ยสูงสุด (1.74 ± 0.49%) รองลงมาคือ ผัด/หมก/ของดอง (1.39%), แกงกะทิ (1.38%), น้ำพริก/ป่น/แจ่ว (1.33%) และแกงพื้นบ้าน/ต้ม/อ่อม (1.25%)</p>"
+      },
+      strat: {
+        tag: "EP DAG · STRATIFICATION VARIABLE",
+        title: "ตัวแปรแยกชั้นการวิเคราะห์ แหล่งที่มาของอาหาร (ทำเอง vs ซื้อมา)",
+        html: "<p style='margin-top:0'><strong>เหตุผลเชิงระบาดวิทยา</strong> รสมือของแกงถุงที่ซื้อมาจากตลาดไม่ได้เกิดจากขวดเครื่องปรุงในครัวของผู้ซื้อ หากนำมาวิเคราะห์ปนกันจะเจือจางความสัมพันธ์จริงของเครื่องปรุงในบ้าน</p><p><strong>ข้อพิสูจน์จากข้อมูลจริง</strong> เมื่อปนเมนูซื้อเข้ามา ความสัมพันธ์ของผงปรุงรสมีค่า p = 0.0535 แต่เมื่อแยกเฉพาะเมนูทำเอง ความสัมพันธ์ชัดเจนทันทีเป็น <strong>Spearman rho = +0.470 (p = 0.0087**)</strong></p>"
+      }
+    };
+
+    let currentTab = 0;
+    const totalTabs = 7;
+    function switchTab(idx) {
+      currentTab = (idx + totalTabs) % totalTabs;
+      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === currentTab));
+      document.querySelectorAll(".tab-panel").forEach((p, i) => p.classList.toggle("active", i === currentTab));
+      document.getElementById("step-indicator").textContent = `0${currentTab + 1} / 0${totalTabs}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(Number(btn.dataset.tab)));
+    });
+    document.getElementById("btn-prev").addEventListener("click", () => switchTab(currentTab - 1));
+    document.getElementById("btn-next").addEventListener("click", () => switchTab(currentTab + 1));
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight") switchTab(currentTab + 1);
+      if (e.key === "ArrowLeft") switchTab(currentTab - 1);
+    });
+
+    function selectNode(key) {
+      const d = NODE_INFO[key];
+      if (!d) return;
+      document.getElementById("insp-tag").textContent = d.tag;
+      document.getElementById("insp-title").textContent = d.title;
+      document.getElementById("insp-body").innerHTML = d.html;
+    }
+
+    // Dichotomous Key -> Zoom-In Morbidity Renderer
+    let morbDenom = "64";
+    let showMinorMorb = false;
+
+    function setMorbidityDenom(d) {
+      morbDenom = d;
+      document.getElementById("btn-denom-64").className = d === "64" ? "chip active-red" : "chip";
+      document.getElementById("btn-denom-90").className = d === "90" ? "chip active-red" : "chip";
+      renderMorbidityZoom();
+    }
+
+    function toggleMinorDiseases() {
+      showMinorMorb = !showMinorMorb;
+      document.getElementById("btn-toggle-minor").textContent = showMinorMorb
+        ? "− ย่อรายการโรคย่อยในกลุ่มอื่นๆ"
+        : "+ แยกดูโรคย่อยในกลุ่มอื่นๆ (16 บ้าน)";
+      renderMorbidityZoom();
+    }
+
+    function renderMorbidityZoom() {
+      const wrap = document.getElementById("morbidity-zoom-bars");
+      const rows = [];
+      ZOOM_DISEASES_MAIN.forEach(item => {
+        if (item.isGroup && showMinorMorb) {
+          rows.push(item);
+          ZOOM_DISEASES_MINOR.forEach(sub => rows.push({ ...sub, isSub: true }));
+        } else {
+          rows.push(item);
+        }
+      });
+
+      wrap.innerHTML = rows.map(m => {
+        const barW = morbDenom === "64" ? m.pct64 : m.pct90;
+        const rightTxt = morbDenom === "64"
+          ? `<strong>${m.pct64.toFixed(1)}%</strong> (${m.cnt}/64) <span style="color:var(--muted);font-weight:500;">· ${m.pct90.toFixed(1)}% ของหมู่บ้าน</span>`
+          : `<strong>${m.pct90.toFixed(1)}%</strong> (${m.cnt}/90) <span style="color:var(--muted);font-weight:500;">· ${m.pct64.toFixed(1)}% ของกลุ่มมีโรค</span>`;
+        return `
+          <div class="bar-row" style="margin-bottom:${m.isSub ? '7px' : '9px'};padding-left:${m.isSub ? '10px' : '0'};">
+            <div class="bar-meta" style="font-size:${m.isSub ? '11.8px' : '12.5px'};">
+              <span style="color:${m.hi ? 'var(--muji)' : (m.isSub ? 'var(--sub)' : 'var(--ink)')};font-weight:${m.hi ? '700' : '500'};">${m.lbl}</span>
+              <span style="color:${m.hi ? 'var(--muji)' : 'var(--ink)'};white-space:nowrap;">${rightTxt}</span>
+            </div>
+            <div class="bar-track" style="height:${m.isSub ? '6px' : '9px'};background:#e7e2d8;">
+              <div class="bar-fill" style="width:${barW}%;background:${m.col};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSeasonings(mode) {
+      document.getElementById("sort-daily").classList.toggle("active", mode === "daily");
+      document.getElementById("sort-wk").classList.toggle("active", mode === "wk");
+      const arr = [...SEASONINGS].sort((a, b) => mode === "wk" ? b.wk - a.wk : b.daily - a.daily);
+      const wrap = document.getElementById("seasonings-chart");
+      wrap.innerHTML = arr.map((s, i) => `
+        <div style="padding:10px 12px;margin-bottom:8px;border-radius:5px;border:1px solid ${s.hl ? 'var(--muji)' : 'transparent'};background:${s.hl ? 'var(--tint-red)' : 'transparent'};">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px;">
+            <div>
+              <strong style="color:${s.hl ? 'var(--muji)' : 'var(--ink)'};font-size:14px;">${i + 1}. ${s.name}</strong>
+              <span style="font-size:12px;color:${s.hl ? 'var(--muji)' : 'var(--muted)'};margin-left:8px;">${s.role}</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:700;color:${s.daily >= 50 || s.hl ? 'var(--muji)' : 'var(--sub)'};">
+              ใช้ทุกวัน ${s.daily.toFixed(1)}% · เฉลี่ย ${s.wk.toFixed(1)} ครั้ง/สัปดาห์
+            </div>
+          </div>
+          <div style="height:22px;border-radius:4px;overflow:hidden;display:flex;background:var(--track);font-size:11px;font-weight:600;">
+            ${s.p3d > 0 ? `<div style="width:${s.p3d}%;background:var(--muji);color:#fff;display:flex;align-items:center;justify-content:center;">${s.p3d >= 8 ? s.p3d.toFixed(1)+'%' : ''}</div>` : ''}
+            ${s.p12d > 0 ? `<div style="width:${s.p12d}%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;">${s.p12d >= 8 ? s.p12d.toFixed(1)+'%' : ''}</div>` : ''}
+            ${s.pwk > 0 ? `<div style="width:${s.pwk}%;background:var(--sand);color:var(--ink);display:flex;align-items:center;justify-content:center;">${s.pwk >= 8 ? s.pwk.toFixed(1)+'%' : ''}</div>` : ''}
+            ${s.pnv > 0 ? `<div style="width:${s.pnv}%;background:var(--track);color:var(--sub);display:flex;align-items:center;justify-content:center;">${s.pnv >= 10 ? s.pnv.toFixed(1)+'%' : ''}</div>` : ''}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let filterSrc = "ALL";
+    let sortKey = "sal";
+    let sortAsc = false;
+
+    function setDishSrc(src) {
+      filterSrc = src;
+      document.querySelectorAll("[data-src]").forEach(b => b.classList.toggle("active", b.dataset.src === src));
+      updateDishExplorer();
+    }
+    function sortDishes(k) {
+      if (sortKey === k) sortAsc = !sortAsc;
+      else { sortKey = k; sortAsc = (k === "hh" || k === "menu" || k === "cat"); }
+      updateDishExplorer();
+    }
+    function quantile(sorted, q) {
+      if (!sorted.length) return 0;
+      const pos = (sorted.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return sorted[base + 1] !== undefined ? sorted[base] + rest * (sorted[base + 1] - sorted[base]) : sorted[base];
+    }
+    function tierBadge(v) {
+      if (v > 1.20) return '<span class="badge vhigh">เค็มจัด &gt; 1.20%</span>';
+      if (v > 0.90) return '<span class="badge high">เค็มมาก 0.91–1.20%</span>';
+      if (v > 0.70) return '<span class="badge mod">ปานกลาง 0.71–0.90%</span>';
+      return '<span class="badge low">เค็มน้อย ≤ 0.70%</span>';
+    }
+
+    function updateDishExplorer() {
+      const cat = document.getElementById("sel-cat").value;
+      const tier = document.getElementById("sel-tier").value;
+      const q = document.getElementById("inp-search").value.trim().toLowerCase();
+
+      let list = MENUS.filter(d => {
+        if (filterSrc !== "ALL" && d.src !== filterSrc) return false;
+        if (cat !== "ALL" && d.cat !== cat) return false;
+        if (tier === "VHIGH" && d.sal <= 1.20) return false;
+        if (tier === "HIGH_ALL" && d.sal <= 0.90) return false;
+        if (tier === "LOW" && d.sal > 0.70) return false;
+        if (q && !(d.menu.toLowerCase().includes(q) || d.hh.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const n = list.length;
+      const sals = list.map(d => d.sal).sort((a, b) => a - b);
+      const mean = n ? sals.reduce((a, b) => a + b, 0) / n : 0;
+      const sd = n > 1 ? Math.sqrt(sals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1)) : 0;
+      const med = quantile(sals, 0.5);
+      const q1 = quantile(sals, 0.25);
+      const q3 = quantile(sals, 0.75);
+      const hiCnt = list.filter(d => d.sal > 0.90).length;
+      const vhiCnt = list.filter(d => d.sal > 1.20).length;
+
+      document.getElementById("ex-n").textContent = `${n} เมนู`;
+      document.getElementById("ex-range").textContent = n ? `ช่วงค่าที่วัดได้ ${sals[0].toFixed(2)}% – ${sals[n - 1].toFixed(2)}% NaCl` : "ไม่พบเมนูตามเงื่อนไข";
+      document.getElementById("ex-med").textContent = n ? `${med.toFixed(2)}%` : "—";
+      document.getElementById("ex-iqr").textContent = n ? `IQR ${q1.toFixed(2)}% – ${q3.toFixed(2)}% NaCl` : "—";
+      document.getElementById("ex-mean").textContent = n ? `${mean.toFixed(2)} ± ${sd.toFixed(2)}%` : "—";
+      document.getElementById("ex-mg").textContent = n ? `เทียบเท่าโซเดียม ~${Math.round(mean * 393)} มก./100 มล.` : "—";
+      document.getElementById("ex-hi").textContent = n ? `${((hiCnt / n) * 100).toFixed(1)}%` : "0%";
+      document.getElementById("ex-vhi").textContent = n ? `เค็มจัด > 1.20% จำนวน ${vhiCnt}/${n} เมนู (${((vhiCnt / n) * 100).toFixed(1)}%)` : "—";
+
+      const tiers = [
+        { lbl: "เค็มจัดชัดเจน (> 1.20% NaCl)", cnt: vhiCnt, col: "var(--muji)" },
+        { lbl: "เค็มมาก (0.91–1.20% NaCl)", cnt: list.filter(d => d.sal > 0.90 && d.sal <= 1.20).length, col: "var(--terra)" },
+        { lbl: "เค็มปานกลาง (0.71–0.90% NaCl)", cnt: list.filter(d => d.sal > 0.70 && d.sal <= 0.90).length, col: "var(--kraft)" },
+        { lbl: "เค็มน้อย (≤ 0.70% NaCl)", cnt: list.filter(d => d.sal <= 0.70).length, col: "var(--sage)" }
+      ];
+      document.getElementById("tier-bars-wrap").innerHTML = tiers.map(t => {
+        const pct = n ? (t.cnt / n) * 100 : 0;
+        return `
+          <div class="bar-row" style="margin-bottom:16px;">
+            <div class="bar-meta"><span>${t.lbl}</span><strong style="color:${t.col};">${pct.toFixed(1)}% (${t.cnt}/${n})</strong></div>
+            <div class="bar-track" style="height:12px;"><div class="bar-fill" style="width:${pct}%;background:${t.col};"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const cats = ["ส้มตำ/ยำ/ลาบ", "ผัด/หมก/ของดอง", "แกงกะทิ", "น้ำพริก/ป่น/แจ่ว", "แกงพื้นบ้าน/ต้ม/อ่อม", "ข้าวต้ม/โจ๊ก"];
+      const px1 = 158, px2 = 550, maxV = 2.6;
+      const vx = v => px1 + (px2 - px1) * (Math.min(Math.max(v, 0), maxV) / maxV);
+      let svgRows = "";
+      cats.forEach((c, idx) => {
+        const sub = list.filter(d => d.cat === c);
+        const cy = 38 + idx * 38;
+        const m = sub.length ? sub.reduce((a, b) => a + b.sal, 0) / sub.length : 0;
+        const bcol = m > 1.20 ? "#7f0019" : (m > 0.90 ? "#b84a39" : "#526b54");
+        svgRows += `<text x="${px1 - 10}" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="600" fill="#2c2a29">${c} (${sub.length})</text>`;
+        if (sub.length) {
+          svgRows += `<rect x="${px1}" y="${cy - 7}" width="${Math.max(3, vx(m) - px1)}" height="14" rx="3" fill="${bcol}" opacity="0.24" />`;
+          sub.forEach((d, j) => {
+            const jit = ((j % 3) - 1) * 4;
+            const fill = d.src === "ทำเอง" ? "#4a5d6e" : "#d4b48c";
+            const stroke = d.src === "ทำเอง" ? "#ffffff" : "#2c2a29";
+            svgRows += `<circle cx="${vx(d.sal).toFixed(1)}" cy="${cy + jit}" r="4.8" fill="${fill}" stroke="${stroke}" stroke-width="1.2"><title>${d.menu} (${d.src}) ${d.sal.toFixed(2)}% NaCl</title></circle>`;
+          });
+          svgRows += `<text x="${Math.min(562, Math.max(vx(m), vx(Math.max(...sub.map(x => x.sal)))) + 10)}" y="${cy + 4}" font-size="11" font-weight="700" fill="${bcol}">${m.toFixed(2)}%</text>`;
+        }
+      });
+      document.getElementById("cat-svg-wrap").innerHTML = `
+        <svg viewBox="0 0 615 280" style="width:100%;height:auto;display:block;">
+          <rect x="${px1}" y="16" width="${vx(0.70) - px1}" height="225" fill="#f5f8f5" />
+          <rect x="${vx(0.70)}" y="16" width="${vx(0.90) - vx(0.70)}" height="225" fill="#faf8f5" />
+          <rect x="${vx(0.90)}" y="16" width="${px2 - vx(0.90)}" height="225" fill="#fdf6f6" />
+          <line x1="${vx(0.70)}" y1="16" x2="${vx(0.70)}" y2="241" stroke="#526b54" stroke-dasharray="3,3" />
+          <line x1="${vx(0.90)}" y1="16" x2="${vx(0.90)}" y2="241" stroke="#b84a39" stroke-dasharray="3,3" />
+          <line x1="${vx(1.20)}" y1="16" x2="${vx(1.20)}" y2="241" stroke="#7f0019" stroke-dasharray="3,3" />
+          <text x="${vx(0.90)}" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#b84a39">0.90%</text>
+          ${svgRows}
+          <line x1="${px1}" y1="241" x2="${px2}" y2="241" stroke="#2c2a29" />
+          ${[0, 0.5, 1.0, 1.5, 2.0, 2.5].map(v => `<text x="${vx(v)}" y="257" text-anchor="middle" font-size="10.5" fill="#5c5854">${v.toFixed(1)}%</text>`).join("")}
+          <circle cx="210" cy="272" r="4.5" fill="#4a5d6e" /><text x="220" y="276" font-size="10.5" fill="#2c2a29">ทำเองที่บ้าน</text>
+          <circle cx="330" cy="272" r="4.5" fill="#d4b48c" stroke="#2c2a29" /><text x="340" y="276" font-size="10.5" fill="#2c2a29">ซื้อจากตลาด/ร้านค้า</text>
+        </svg>
+      `;
+
+      list.sort((a, b) => {
+        const va = a[sortKey], vb = b[sortKey];
+        if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb), "th") : String(vb).localeCompare(String(va), "th");
+      });
+      document.getElementById("table-count-lbl").textContent = `แสดง ${list.length} จาก 50 เมนู`;
+      document.getElementById("dish-tbody").innerHTML = list.map(d => `
+        <tr>
+          <td><strong>${d.hh}</strong>${d.htn ? ' <span style="color:var(--muji);font-size:11px;">(HTN)</span>' : ''}${d.ckd ? ' <span style="color:var(--sage);font-size:11px;">(CKD)</span>' : ''}</td>
+          <td>${d.menu}</td>
+          <td style="color:var(--sub);">${d.cat}</td>
+          <td>${d.src}</td>
+          <td><strong>${d.sal.toFixed(2)}%</strong></td>
+          <td>${d.na} มก.</td>
+          <td>${tierBadge(d.sal)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function updateSimulator() {
+      const c1 = document.getElementById("chk-sim1").checked;
+      const c2 = document.getElementById("chk-sim2").checked;
+      const c3 = document.getElementById("chk-sim3").checked;
+      document.getElementById("lbl-sim1").classList.toggle("checked", c1);
+      document.getElementById("lbl-sim2").classList.toggle("checked", c2);
+      document.getElementById("lbl-sim3").classList.toggle("checked", c3);
+
+      let sal = 1.584;
+      if (c1) sal -= 0.508;
+      if (c2) sal -= 0.240;
+      sal = Math.max(0.45, sal);
+      const vol = c3 ? 100 : 200;
+      const mgNa = Math.round(sal * 393 * (vol / 100));
+      const whoPct = Math.round((mgNa / 2000) * 100);
+
+      const salEl = document.getElementById("sim-sal");
+      salEl.textContent = `${sal.toFixed(2)}% NaCl`;
+      salEl.className = "kpi-val " + (sal <= 0.90 ? "sage" : "red");
+      document.getElementById("sim-tier-txt").textContent = sal <= 0.90
+        ? "ผ่านเข้าสู่เกณฑ์ปานกลาง/เฝ้าระวัง (≤ 0.90% NaCl)"
+        : "ลดลงจากค่าตั้งต้น 1.58% ของบ้านที่ปรุงซ้ำซ้อน";
+      document.getElementById("sim-na").textContent = `${mgNa} มก.`;
+      document.getElementById("sim-who-txt").textContent = `คิดเป็น ${whoPct}% ของโควตาโซเดียมทั้งวัน (< 2,000 มก. · ซดน้ำแกง ${vol} มล.)`;
+    }
+
+    // 15-Slide 4K High-Def Viewer
+    let currSlide = 1;
+    function initSlideViewer() {
+      const wrap = document.getElementById("slide-pills");
+      let html = "";
+      for (let i = 1; i <= 15; i++) {
+        const num = String(i).padStart(2, "0");
+        html += `<button type="button" class="chip ${i === 1 ? 'active-red' : ''}" id="sp-${i}" onclick="setSlideViewer(${i})">${num}</button>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function setSlideViewer(idx) {
+      currSlide = ((idx - 1 + 15) % 15) + 1;
+      const num = String(currSlide).padStart(2, "0");
+      for (let i = 1; i <= 15; i++) {
+        const el = document.getElementById(`sp-${i}`);
+        if (el) el.className = i === currSlide ? "chip active-red" : "chip";
+      }
+      const url = `./slides/slide-${num}.png`;
+      const img = document.getElementById("slide-hd-img");
+      img.style.display = "block";
+      document.getElementById("slide-fallback-box").style.display = "none";
+      img.src = url;
+      document.getElementById("btn-dl-png").href = url;
+      document.getElementById("slide-counter-lbl").textContent = `Slide ${num} / 15`;
+      document.getElementById("slide-title-lbl").textContent = SLIDE_TITLES[currSlide - 1];
+      document.getElementById("fb-slide-title").textContent = SLIDE_TITLES[currSlide - 1];
+    }
+
+    function handleSlideImgFallback(imgEl) {
+      imgEl.style.display = "none";
+      document.getElementById("slide-fallback-box").style.display = "block";
+    }
+
+    renderMorbidityZoom();
+    renderSeasonings("daily");
+    updateDishExplorer();
+    updateSimulator();
+    initSlideViewer();
+  </script>
+</body>
+</html>
